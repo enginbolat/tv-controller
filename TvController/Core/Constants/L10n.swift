@@ -88,6 +88,11 @@ nonisolated enum L10n {
         static let errorStreamRefused = "TV isteği reddetti."
         static func errorPushRefused(_ message: String) -> String { "TV dosyayı kabul etmedi: \(message)" }
         static func errorPushUnexpected(_ id: String) -> String { "TV beklenmeyen bir yanıt verdi: \(id)" }
+        static func errorDeviceReported(_ reason: String) -> String { "TV reddetti: \(reason)" }
+        static func errorUnexpectedOutput(_ text: String) -> String { "Beklenmeyen yanıt: \(text)" }
+        static func errorInvalidPackage(_ name: String) -> String { "Geçersiz paket adı: \(name)" }
+        static let errorNoOutput = "TV hiçbir şey söylemedi."
+        static let theFile = "dosya"
         static let awaitingAuthorization = "TV'de çıkan \"Hata ayıklamaya izin verilsin mi?\" kutusunda İzin ver'e bas."
         static func errorKeySize(_ bits: Int) -> String {
             "ADB yalnızca 2048 bit RSA anahtarı kabul ediyor (\(bits) bit bulundu)."
