@@ -15,5 +15,8 @@ build/
 # repo. Regenerate locally with the command in docs/CERTIFICATE.md.
 TvController/Resources/*.p12
 
+# Local Claude Code configuration: a per-machine permission list, not project setup.
+.claude/
+
 # Simulator screenshots taken while verifying the UI.
 .screenshots/
