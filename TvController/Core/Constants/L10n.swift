@@ -99,6 +99,38 @@ nonisolated enum L10n {
         }
     }
 
+    enum Apk {
+        static let title = "Uygulama Yönetimi"
+        static let pickButton = "Telefondan APK Seç"
+        static let installedSection = "TV'de kurulu uygulamalar"
+        static let empty = "TV'de kullanıcı tarafından kurulmuş uygulama yok."
+        static let loading = "Liste alınıyor…"
+        static let uninstall = "Kaldır"
+        static let refresh = "Yenile"
+        static let cancel = "Vazgeç"
+
+        static let installTitle = "Bu APK kurulsun mu?"
+        static func installMessage(_ file: String) -> String {
+            "\(file) televizyona kurulacak. Yalnızca kaynağına güvendiğin dosyaları kur."
+        }
+        static let installConfirm = "Kur"
+
+        static let uninstallTitle = "Uygulama kaldırılsın mı?"
+        static func uninstallMessage(_ name: String) -> String {
+            "\(name) televizyondan kaldırılacak. Uygulamanın verileri de silinir."
+        }
+        static let uninstallConfirm = "Kaldır"
+
+        static func pushing(_ percent: Int) -> String { "Gönderiliyor… %\(percent)" }
+        static let installingOnTV = "TV'ye kuruluyor…"
+        static func removing(_ name: String) -> String { "\(name) kaldırılıyor…" }
+        static func installed(_ file: String) -> String { "\(file) kuruldu." }
+        static func uninstalled(_ name: String) -> String { "\(name) kaldırıldı." }
+        static func errorNotAnApk(_ file: String) -> String { "\(file) bir APK dosyası değil." }
+        static let successTitle = "Tamam"
+        static let close = "Kapat"
+    }
+
     enum Error {
         static let title = "Hata"
         static let dismiss = "Tamam"

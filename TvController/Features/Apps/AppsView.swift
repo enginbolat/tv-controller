@@ -3,9 +3,14 @@ import SwiftUI
 /// Searchable app launcher with a "recently used" row.
 struct AppsView: View {
     @State private var viewModel: AppsViewModel
+    @State private var isManagingApks = false
 
-    init(viewModel: AppsViewModel) {
+    /// Supplied once a TV is paired; without one there is nothing to install onto.
+    private let apkManager: (any ApkManaging)?
+
+    init(viewModel: AppsViewModel, apkManager: (any ApkManaging)? = nil) {
         _viewModel = State(wrappedValue: viewModel)
+        self.apkManager = apkManager
     }
 
     private var columns: [GridItem] {
@@ -17,6 +22,10 @@ struct AppsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.largeSpacing) {
+            if apkManager != nil {
+                manageButton
+            }
+
             SearchField(
                 placeholder: L10n.Apps.searchPlaceholder,
                 text: $viewModel.searchText,
@@ -52,6 +61,41 @@ struct AppsView: View {
             }
         }
         .task { await viewModel.load() }
+    }
+
+    /// Opens the APK screen, which installs from the phone over ADB rather than launching
+    /// something already on the TV.
+    private var manageButton: some View {
+        Button {
+            isManagingApks = true
+        } label: {
+            HStack(spacing: Theme.Spacing.searchPadding) {
+                Image(systemName: Icons.plus)
+                Text(L10n.Apk.pickButton)
+                    .font(Theme.Fonts.label())
+                Spacer()
+            }
+            .padding(.horizontal, Theme.Spacing.mediumSpacing)
+            .frame(height: Theme.Size.searchInputHeight)
+            .background(Theme.Colors.surface, in: .rect(cornerRadius: Theme.Radius.textInput))
+            .foregroundStyle(Theme.Colors.accent)
+        }
+        .buttonStyle(.plain)
+        .sheet(isPresented: $isManagingApks) {
+            if let apkManager {
+                NavigationStack {
+                    ApkView(viewModel: ApkViewModel(apk: apkManager))
+                        .navigationTitle(L10n.Apk.title)
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbar {
+                            ToolbarItem(placement: .confirmationAction) {
+                                Button(L10n.Apk.close) { isManagingApks = false }
+                            }
+                        }
+                }
+                .preferredColorScheme(.dark)
+            }
+        }
     }
 
     private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {

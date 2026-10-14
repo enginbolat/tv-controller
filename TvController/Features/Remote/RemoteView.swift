@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RemoteView: View {
     private let dependencies: AppDependencies
+    private let tvName: String
     private let onChangeTV: (() -> Void)?
     @State private var viewModel: RemoteViewModel
 
@@ -12,6 +13,7 @@ struct RemoteView: View {
     ) {
         self.dependencies = dependencies
         self.onChangeTV = onChangeTV
+        self.tvName = tvName
         _viewModel = State(wrappedValue: RemoteViewModel(tv: dependencies.tv, tvName: tvName))
     }
 
@@ -54,7 +56,10 @@ struct RemoteView: View {
         case .touchpad:
             touchpadMode
         case .apps:
-            AppsView(viewModel: AppsViewModel(tv: dependencies.tv))
+            AppsView(
+                viewModel: AppsViewModel(tv: dependencies.tv),
+                apkManager: dependencies.apk(for: tvName)
+            )
         }
     }
 

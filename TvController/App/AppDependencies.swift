@@ -10,10 +10,29 @@ final class AppDependencies {
     /// Set when the app had to fall back to the mock, so the UI can say why.
     let setupError: String?
 
-    init(tv: TVControlling, androidTV: AndroidTVController? = nil, setupError: String? = nil) {
+    /// Installing and uninstalling APKs. Spoken over ADB, which is a different protocol
+    /// from the remote, so it is built per TV rather than shared with `tv`.
+    private var apkManagers: [String: any ApkManaging] = [:]
+    private let makeApkManager: @MainActor (String) -> any ApkManaging
+
+    init(
+        tv: TVControlling,
+        androidTV: AndroidTVController? = nil,
+        setupError: String? = nil,
+        makeApkManager: @MainActor @escaping (String) -> any ApkManaging = { AdbApkManager(tvName: $0) }
+    ) {
         self.tv = tv
         self.androidTV = androidTV
         self.setupError = setupError
+        self.makeApkManager = makeApkManager
+    }
+
+    /// One manager per TV, kept so the ADB session survives closing and reopening the screen.
+    func apk(for tvName: String) -> any ApkManaging {
+        if let existing = apkManagers[tvName] { return existing }
+        let manager = makeApkManager(tvName)
+        apkManagers[tvName] = manager
+        return manager
     }
 
     /// Talks to a real Android TV. Falls back to the mock if the client certificate cannot
@@ -31,5 +50,5 @@ final class AppDependencies {
         }
     }
 
-    static let preview = AppDependencies(tv: MockTVController())
+    static let preview = AppDependencies(tv: MockTVController(), makeApkManager: { _ in MockApkManager() })
 }
