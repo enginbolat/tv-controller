@@ -67,6 +67,8 @@ nonisolated enum AdbConstants {
     static let syncChunkSize = 64 * 1024
     static let banner = "host::features=cmd,shell_v2"
     static let stagingDirectory = "/data/local/tmp"
+    /// rw-r--r--, which is what `adb push` uses.
+    static let pushedFileMode: UInt32 = 0o644
     static let logCategory = "ADB"
     static let keychainTag = "dev.enginbolat.TvController.adb-key"
     static let keySizeInBits = 2048
