@@ -80,6 +80,13 @@ nonisolated enum L10n {
         static let errorKeysUnsupported = "TV tuş göndermeyi kabul etmiyor. TV'de Ayarlar > Uygulamalar > Android TV Remote Service > Depolama > Verileri temizle adımlarını dene."
     }
 
+    enum Adb {
+        static let errorKey = "ADB anahtarı hazırlanamadı."
+        static func errorKeySize(_ bits: Int) -> String {
+            "ADB yalnızca 2048 bit RSA anahtarı kabul ediyor (\(bits) bit bulundu)."
+        }
+    }
+
     enum Error {
         static let title = "Hata"
         static let dismiss = "Tamam"

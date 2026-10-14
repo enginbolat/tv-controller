@@ -68,4 +68,10 @@ nonisolated enum AdbConstants {
     static let banner = "host::features=cmd,shell_v2"
     static let stagingDirectory = "/data/local/tmp"
     static let logCategory = "ADB"
+    static let keychainTag = "dev.enginbolat.TvController.adb-key"
+    static let keySizeInBits = 2048
+    /// adbd sends a 20-byte token, the size of a SHA-1 digest.
+    static let authTokenLength = 20
+    /// Appended to the public key and shown on the TV's authorisation dialog.
+    static let keyLabel = "TvController@iPhone"
 }

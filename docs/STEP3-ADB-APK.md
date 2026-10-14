@@ -27,27 +27,31 @@ different port with different authentication. Nothing from
   and every uninstall is confirmed by the user first, naming the package.
 - Do one task at a time, in order. Build after each one.
 
-## Task 0 — (Engin) prove the TV accepts ADB
+## Task 0 — prove the TV accepts ADB — done
 
-Turn the TV on, then Settings → System → Developer options and enable debugging.
-From the Mac:
+The TV (KTC NEXT 4K SMART TV, Android 14, API 34, 192.168.1.32) offers only
+Android 11+ wireless debugging: `_adb-tls-connect._tcp` is advertised over mDNS
+and port 5555 refuses connections. Talking to that directly would mean
+implementing SPAKE2, which is not worth it.
+
+Classic ADB can be switched on instead, and that is the path this plan takes:
 
 ```sh
-adb connect <TV_IP>:5555
-adb -s <TV_IP>:5555 shell pm list packages -3
+adb pair <TV_IP>:<pairing port> <code>   # once; the pairing screen shows both
+adb connect <TV_IP>:<port from `adb mdns services`>
+adb tcpip 5555                           # adbd restarts listening on 5555
 ```
 
-Report which of these happened, because it decides Tasks 2 and 3:
+Verified afterwards over plain 5555: `pm` and `cmd` are both present,
+`/data/local/tmp` is writable, and `pm list packages -3` returns nine
+third-party packages.
 
-- **Classic ADB.** `adb connect` works and the TV shows an "Allow debugging?"
-  dialog with a key fingerprint. Authentication is an RSA-signed token. This is
-  what the plan below assumes.
-- **Wireless debugging only** (Android 11+). Developer options offers "Wireless
-  debugging" with a pairing code and a random port instead. Authentication is a
-  SPAKE2 exchange followed by TLS, and Tasks 2 and 3 are replaced by
-  substantially more work. Stop and re-plan if this is the case.
+`adb tcpip` does not survive a reboot, so step three has to be repeated after
+the TV restarts. Pairing itself is remembered.
 
-Everything from Task 1 and Tasks 4-9 is identical either way.
+The phone generates its own key, so the TV will not recognise it and will show
+the "Allow debugging?" dialog the first time the app connects. Task 3 treats
+that as a state the UI reports.
 
 ## Task 1 — Packet layer
 
