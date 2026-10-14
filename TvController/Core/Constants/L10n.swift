@@ -1,0 +1,94 @@
+import Foundation
+
+/// Every user-facing string in the app.
+nonisolated enum L10n {
+    enum Remote {
+        static let room = "Salon"
+        static let tvName = "Next TV"
+        static let connected = "Bağlı"
+        static let disconnected = "Kapalı"
+        static let connecting = "Bağlanıyor"
+        static let powerOn = "TV'yi aç"
+        static let powerOff = "TV'yi kapat"
+        static let ok = "OK"
+        static let okAccessibility = "Tamam"
+        static let up = "Yukarı"
+        static let down = "Aşağı"
+        static let left = "Sol"
+        static let right = "Sağ"
+        static let back = "Geri"
+        static let home = "Ana Sayfa"
+        static let menu = "Menü"
+        static let volume = "Ses"
+        static let muted = "Sessiz"
+        /// Shown until the TV reports its level; the app never guesses a volume.
+        static let volumeUnknown = "—"
+        static let volumeDown = "Sesi azalt"
+        static let volumeUp = "Sesi artır"
+        static let mute = "Sessize al"
+    }
+
+    enum Modes {
+        static let keys = "Tuşlar"
+        static let touchpad = "Touchpad"
+        static let apps = "Uygulamalar"
+    }
+
+    enum Touchpad {
+        static let hint = "Sürükleyerek gezin, dokunarak seç"
+    }
+
+    enum Apps {
+        static let searchPlaceholder = "Uygulama ara"
+        static let clearSearch = "Aramayı temizle"
+        static let recents = "Son kullanılanlar"
+        static let all = "Tüm uygulamalar"
+        static let empty = "Sonuç bulunamadı"
+        static func launch(_ name: String) -> String { "\(name) uygulamasını aç" }
+    }
+
+    enum Keyboard {
+        static let tvFieldActive = "TV'de yazı alanı aktif"
+        static let placeholder = "TV'ye yaz"
+        static let send = "Metni gönder"
+    }
+
+    enum Pairing {
+        static let title = "TV Eşleştir"
+        static let searching = "TV aranıyor…"
+        static let noTVs = "Ağda TV bulunamadı"
+        static let codePrompt = "TV'de görünen 6 haneli kodu gir"
+        static let codePlaceholder = "A1B2C3"
+        static let pair = "Eşleştir"
+        static let cancel = "Vazgeç"
+        static let connecting = "TV'ye bağlanılıyor…"
+        static let forget = "TV'yi unut"
+        static let keepCurrent = "Vazgeç, mevcut TV'de kal"
+        static let changeTV = "TV değiştir"
+        static let paired = "Eşleştirildi"
+        static func pairWith(_ name: String) -> String { "\(name) ile eşleştir" }
+        static let errorCodeLength = "Kod 6 karakter olmalı."
+        static let errorCodeHex = "Kod yalnızca 0-9 ve A-F karakterleri içermeli."
+        static let errorCodeMismatch = "Kod doğrulanamadı. TV'deki kodu tekrar kontrol et."
+        static let errorConnectionClosed = "TV ile bağlantı kapandı."
+        static let errorFingerprintMismatch = "TV'nin sertifikası değişmiş. Güvenlik için bağlantı kesildi; yeniden eşleştir."
+        static let errorNoServerCertificate = "TV sertifikası alınamadı."
+        static let errorTimeout = "TV zamanında yanıt vermedi."
+        static let errorRejected = "TV eşleştirmeyi reddetti."
+        static let errorUnresolved = "TV'nin ağ adresi çözümlenemedi."
+        static let errorNotPaired = "Bu TV ile eşleştirilmemiş. Önce eşleştir."
+        static let errorKeysUnsupported = "TV tuş göndermeyi kabul etmiyor. TV'de Ayarlar > Uygulamalar > Android TV Remote Service > Depolama > Verileri temizle adımlarını dene."
+    }
+
+    enum Error {
+        static let title = "Hata"
+        static let dismiss = "Tamam"
+        static let notConnected = "TV bağlantısı yok."
+        static func appNotLaunchable(_ name: String) -> String {
+            "\(name) için açılış bağlantısı tanımlı değil."
+        }
+        static func volumeOutOfRange(_ value: Int) -> String {
+            "Ses seviyesi \(AppConstants.minVolume)-\(AppConstants.maxVolume) aralığında olmalı (\(value) verildi)."
+        }
+    }
+}

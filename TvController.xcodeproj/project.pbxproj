@@ -6,6 +6,13 @@
 	objectVersion = 90;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		D2BC9424307BB30400542E38 /* SwiftProtobuf in Frameworks */ = {isa = PBXBuildFile; productRef = D2BC9423307BB30400542E38 /* SwiftProtobuf */; };
+		D2BC9426307BB30400542E38 /* SwiftProtobufPluginLibrary in Frameworks */ = {isa = PBXBuildFile; productRef = D2BC9425307BB30400542E38 /* SwiftProtobufPluginLibrary */; };
+		D2BC9428307BB30400542E38 /* protoc in Frameworks */ = {isa = PBXBuildFile; productRef = D2BC9427307BB30400542E38 /* protoc */; };
+		D2BC942A307BB30400542E38 /* protoc-gen-swift in Frameworks */ = {isa = PBXBuildFile; productRef = D2BC9429307BB30400542E38 /* protoc-gen-swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		000000000000000000000120 /* TvController.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TvController.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -22,6 +29,10 @@
 		000000000000000130000000 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				D2BC942A307BB30400542E38 /* protoc-gen-swift in Frameworks */,
+				D2BC9426307BB30400542E38 /* SwiftProtobufPluginLibrary in Frameworks */,
+				D2BC9424307BB30400542E38 /* SwiftProtobuf in Frameworks */,
+				D2BC9428307BB30400542E38 /* protoc in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -60,6 +71,12 @@
 				000000000000000000000010 /* TvController */,
 			);
 			name = TvController;
+			packageProductDependencies = (
+				D2BC9423307BB30400542E38 /* SwiftProtobuf */,
+				D2BC9425307BB30400542E38 /* SwiftProtobufPluginLibrary */,
+				D2BC9427307BB30400542E38 /* protoc */,
+				D2BC9429307BB30400542E38 /* protoc-gen-swift */,
+			);
 			productName = MyApp;
 			productReference = 000000000000000000000120 /* TvController.app */;
 			productType = "com.apple.product-type.application";
@@ -72,7 +89,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2630;
-				LastUpgradeCheck = 2700;
+				LastUpgradeCheck = 2710;
 				TargetAttributes = {
 					000000000000000100000000 = {
 						CreatedOnToolsVersion = 26.3;
@@ -88,6 +105,9 @@
 			);
 			mainGroup = 000000000000000000000001;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D2BC9422307BB30400542E38 /* XCRemoteSwiftPackageReference "swift-protobuf" */,
+			);
 			preferredProjectObjectVersion = 90;
 			productRefGroup = 000000000000000000000020 /* Products */;
 			projectDirPath = "";
@@ -151,6 +171,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = JV7N3RT6H2;
 				DRIVERKIT_DEPLOYMENT_TARGET = 27.0;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -221,6 +242,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = JV7N3RT6H2;
 				DRIVERKIT_DEPLOYMENT_TARGET = 27.0;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -250,13 +272,15 @@
 		000000000000000111000000 /* Debug configuration for PBXNativeTarget "TvController" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = JV7N3RT6H2;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.plist;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Televizyonunuza Bağlanabilmek İçin Yerel Ağ İznine İhtiyacımız Var";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -288,13 +312,15 @@
 		000000000000000112000000 /* Release configuration for PBXNativeTarget "TvController" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = JV7N3RT6H2;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.plist;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Televizyonunuza Bağlanabilmek İçin Yerel Ağ İznine İhtiyacımız Var";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -343,6 +369,40 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D2BC9422307BB30400542E38 /* XCRemoteSwiftPackageReference "swift-protobuf" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-protobuf";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.38.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D2BC9423307BB30400542E38 /* SwiftProtobuf */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D2BC9422307BB30400542E38 /* XCRemoteSwiftPackageReference "swift-protobuf" */;
+			productName = SwiftProtobuf;
+		};
+		D2BC9425307BB30400542E38 /* SwiftProtobufPluginLibrary */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D2BC9422307BB30400542E38 /* XCRemoteSwiftPackageReference "swift-protobuf" */;
+			productName = SwiftProtobufPluginLibrary;
+		};
+		D2BC9427307BB30400542E38 /* protoc */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D2BC9422307BB30400542E38 /* XCRemoteSwiftPackageReference "swift-protobuf" */;
+			productName = protoc;
+		};
+		D2BC9429307BB30400542E38 /* protoc-gen-swift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D2BC9422307BB30400542E38 /* XCRemoteSwiftPackageReference "swift-protobuf" */;
+			productName = "protoc-gen-swift";
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 000000000000000000000000 /* Project object */;
 }

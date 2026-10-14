@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- NWBrowser refuses to see a service that is not declared here. Array-valued keys
+	     cannot be expressed as an INFOPLIST_KEY_* build setting, which is why this file
+	     exists; Xcode still generates every other key on top of it.
+	     Must stay in sync with AppConstants.bonjourServiceType. -->
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_androidtvremote2._tcp</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,35 @@
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+**/xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+
+# macOS
+.DS_Store
+
+# Swift Package Manager
+.swiftpm/
+.build/
+
+# Third-party reference code. Cloned separately, has its own git repo:
+#   git clone --depth 1 https://github.com/tronikos/androidtvremote2.git reference/androidtvremote2
+reference/
+
+# Client certificate: contains the RSA private key. Not committed so it cannot
+# leak with the repo, and so every install does not share one identity.
+# See STEP2 follow-ups: this should move to runtime generation + Keychain.
+TvController/Resources/*.p12
+
+# Stale duplicates of the pre-rewrite code, left at the repo root by mistake.
+# Safe to delete: rm -rf Core Models Features Components Config
+/Core/
+/Models/
+/Features/
+/Components/
+
+# Simulator screenshots taken while verifying the UI.
+.screenshots/

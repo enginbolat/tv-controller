@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "blockReadsOutsideWorkingDirectories": false,
+    "allow": [
+      "Edit",
+      "Bash(xcodebuild *)",
+      "Bash(xcrun *)",
+      "Bash(protoc *)",
+      "Bash(swift *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ],
+    "additionalDirectories": ["~/Library/Developer/Xcode/DerivedData"]
+  }
+}

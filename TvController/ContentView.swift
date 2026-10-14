@@ -1,17 +1,14 @@
 import SwiftUI
-import Playgrounds
 
 struct ContentView: View {
+    let dependencies: AppDependencies
+
     var body: some View {
-        Text("Hello, world!")
-            .padding()
+        RootView(dependencies: dependencies)
+            .preferredColorScheme(.dark)
     }
 }
 
 #Preview {
-    ContentView()
-}
-
-#Playground {
-    _ = 1 + 2
+    ContentView(dependencies: .preview)
 }
