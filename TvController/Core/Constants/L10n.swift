@@ -82,6 +82,10 @@ nonisolated enum L10n {
 
     enum Adb {
         static let errorKey = "ADB anahtarı hazırlanamadı."
+        static let errorClosed = "TV ile ADB bağlantısı kapandı."
+        static let errorRejected = "TV hata ayıklama iznini reddetti. TV'deki kutuda \"İzin ver\" demelisin."
+        static let errorTimeout = "TV ADB üzerinden yanıt vermedi."
+        static let awaitingAuthorization = "TV'de çıkan \"Hata ayıklamaya izin verilsin mi?\" kutusunda İzin ver'e bas."
         static func errorKeySize(_ bits: Int) -> String {
             "ADB yalnızca 2048 bit RSA anahtarı kabul ediyor (\(bits) bit bulundu)."
         }
