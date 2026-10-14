@@ -29,7 +29,7 @@ different port with different authentication. Nothing from
 
 ## Task 0 — prove the TV accepts ADB — done
 
-The TV (KTC NEXT 4K SMART TV, Android 14, API 34, 192.168.1.32) offers only
+The TV used for development (a 4K Android TV, Android 14, API 34) offers only
 Android 11+ wireless debugging: `_adb-tls-connect._tcp` is advertised over mDNS
 and port 5555 refuses connections. Talking to that directly would mean
 implementing SPAKE2, which is not worth it.
