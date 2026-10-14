@@ -93,6 +93,9 @@ nonisolated enum L10n {
         static func errorInvalidPackage(_ name: String) -> String { "Geçersiz paket adı: \(name)" }
         static let errorNoOutput = "TV hiçbir şey söylemedi."
         static let theFile = "dosya"
+        static func errorPushIncomplete(sent: Int, expected: Int) -> String {
+            "Dosya TV'ye eksik gitti: \(sent) / \(expected) bayt. Dosya iCloud'da ise önce telefona indir."
+        }
         static let awaitingAuthorization = "TV'de çıkan \"Hata ayıklamaya izin verilsin mi?\" kutusunda İzin ver'e bas."
         static func errorKeySize(_ bits: Int) -> String {
             "ADB yalnızca 2048 bit RSA anahtarı kabul ediyor (\(bits) bit bulundu)."

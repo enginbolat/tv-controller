@@ -44,6 +44,7 @@ struct AdbPackageService {
             let sync = try await AdbSync.open(on: connection)
             try await sync.send(fileAt: url, to: staged, progress: progress)
             await sync.quit()
+            try await verifyStaged(staged, matches: url)
             output = try await connection.shell("pm install -r \(staged)")
         } catch {
             await removeStaged(staged)
@@ -53,6 +54,21 @@ struct AdbPackageService {
         await removeStaged(staged)
         try Self.check(output, action: "install")
         logger.info("Installed \(url.lastPathComponent, privacy: .public)")
+    }
+
+    /// A short or empty upload reaches `pm` as a file it cannot parse, and the Java error
+    /// it prints says nothing about why. Comparing sizes first turns that into a clear
+    /// message, and catches a truncated push before anything is installed.
+    private func verifyStaged(_ path: String, matches url: URL) async throws {
+        let expected = (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
+        let reported = try await connection.shell("stat -c %s \(path)")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let actual = Int(reported) ?? -1
+
+        logger.info("Staged \(actual) bytes, expected \(expected)")
+        guard actual == expected, expected > 0 else {
+            throw PackageError.pushIncomplete(sent: actual, expected: expected)
+        }
     }
 
     private func removeStaged(_ path: String) async {
@@ -118,12 +134,15 @@ struct AdbPackageService {
     private static let packagePrefix = "package:"
 
     enum PackageError: LocalizedError, Equatable {
+        case pushIncomplete(sent: Int, expected: Int)
         case deviceReported(String)
         case unexpectedOutput(String)
         case invalidPackageName(String)
 
         var errorDescription: String? {
             switch self {
+            case .pushIncomplete(let sent, let expected):
+                return L10n.Adb.errorPushIncomplete(sent: sent, expected: expected)
             case .deviceReported(let reason): return L10n.Adb.errorDeviceReported(reason)
             case .unexpectedOutput(let text): return L10n.Adb.errorUnexpectedOutput(text)
             case .invalidPackageName(let name): return L10n.Adb.errorInvalidPackage(name)
