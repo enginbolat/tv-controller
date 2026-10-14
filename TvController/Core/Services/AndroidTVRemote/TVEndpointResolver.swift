@@ -10,7 +10,16 @@ enum TVEndpointResolver {
         // Already concrete, nothing to resolve.
         if case .hostPort(let host, _) = endpoint { return host }
 
-        let connection = NWConnection(to: endpoint, using: .tcp)
+        // Ask for IPv4. Resolving the service otherwise yields the TV's IPv6 link-local
+        // address, and while a connection made from the service endpoint itself works, the
+        // same address used on its own fails with ENETDOWN on iOS. An IPv4 address is
+        // routable as a plain host, which both the remote protocol and ADB need: ADB's port
+        // is never advertised over Bonjour, so it can only be reached by address.
+        let parameters = NWParameters.tcp
+        if let ip = parameters.defaultProtocolStack.internetProtocol as? NWProtocolIP.Options {
+            ip.version = .v4
+        }
+        let connection = NWConnection(to: endpoint, using: parameters)
         defer { connection.cancel() }
 
         return try await withCheckedThrowingContinuation { continuation in
