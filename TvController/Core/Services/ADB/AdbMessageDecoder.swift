@@ -78,4 +78,6 @@ nonisolated enum AdbConstants {
     static let handshakeTimeout: Duration = .seconds(10)
     /// The authorisation dialog waits on a person, so give it room.
     static let authorizationTimeout: Duration = .seconds(120)
+    /// A long-running stream may legitimately sit quiet, for instance a big install.
+    static let streamIdleTimeout: Duration = .seconds(600)
 }

@@ -40,20 +40,47 @@ extension AdbConnection {
     /// Waits for the next packet. `adbd` answers every step by itself except the
     /// authorisation dialog, which waits on a person.
     func nextMessage(timeout duration: Duration) async throws -> AdbMessage {
-        if !inbox.isEmpty { return inbox.removeFirst() }
+        if let buffered = takeBuffered() { return buffered }
         guard !isFinished else { throw AdbError.closed }
 
         return try await withTimeout(duration) { [weak self] in
             guard let self else { throw AdbError.closed }
-            return try await withCheckedThrowingContinuation { continuation in
-                Task { @MainActor in self.waiter = continuation }
+            return try await self.awaitPacket()
+        }
+    }
+
+    private func takeBuffered() -> AdbMessage? {
+        inbox.isEmpty ? nil : inbox.removeFirst()
+    }
+
+    /// Installs the waiter without leaving the main actor.
+    ///
+    /// Hopping through a `Task` here used to drop packets: anything that arrived between the
+    /// buffer check and the waiter being stored went into `inbox`, and nothing looked at
+    /// `inbox` again, so the reader stalled a packet behind and a stream could be closed
+    /// while its tail was still queued. Re-checking inside the continuation closes that gap,
+    /// because nothing can interleave while this runs.
+    private func awaitPacket() async throws -> AdbMessage {
+        try await withCheckedThrowingContinuation { continuation in
+            if let buffered = takeBuffered() {
+                continuation.resume(returning: buffered)
+                return
             }
+            if isFinished {
+                continuation.resume(throwing: AdbError.closed)
+                return
+            }
+            assert(waiter == nil, "only the dispatch loop may read packets")
+            waiter = continuation
         }
     }
 
     func close() {
         guard !isFinished else { return }
         isFinished = true
+        dispatchTask?.cancel()
+        dispatchTask = nil
+        failAllStreams(AdbError.closed)
         connection?.cancel()
         connection = nil
         resume(waiterWith: .failure(AdbError.closed))

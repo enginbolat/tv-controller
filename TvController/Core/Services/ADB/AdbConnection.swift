@@ -34,6 +34,11 @@ final class AdbConnection {
     var opened: CheckedContinuation<Void, Error>?
     var isFinished = false
 
+    /// Open streams, keyed by the id we assigned. Device packets name it in arg1.
+    var streams: [UInt32: AdbStream] = [:]
+    var nextLocalId: UInt32 = 0
+    var dispatchTask: Task<Void, Never>?
+
     init(host: NWEndpoint.Host, port: NWEndpoint.Port = NWEndpoint.Port(rawValue: AdbConstants.port)!, key: AdbKey) {
         self.host = host
         self.port = port
@@ -116,12 +121,14 @@ final class AdbConnection {
         case closed
         case authorizationRejected
         case timedOut
+        case streamRefused
 
         var errorDescription: String? {
             switch self {
             case .closed: return L10n.Adb.errorClosed
             case .authorizationRejected: return L10n.Adb.errorRejected
             case .timedOut: return L10n.Adb.errorTimeout
+            case .streamRefused: return L10n.Adb.errorStreamRefused
             }
         }
     }
