@@ -23,7 +23,20 @@ final class ApkViewModel {
     var pendingInstall: URL?
     var pendingUninstall: InstalledPackage?
 
-    var isBusy: Bool { phase != .idle }
+    /// Only installing and uninstalling lock the screen. Listing failing must not take the
+    /// pick button with it: choosing a file has nothing to do with knowing what is installed.
+    var isBusy: Bool {
+        switch phase {
+        case .installing, .uninstalling: return true
+        case .idle, .loading: return false
+        }
+    }
+
+    var isLoadingList: Bool { phase == .loading }
+
+    /// Set when the list could not be read, so the screen can offer a retry instead of
+    /// showing an empty list as though the TV had no apps.
+    private(set) var listFailed = false
 
     /// `.apk` has no registered uniform type, so it is derived from the extension. On a
     /// system that does not know the extension either this resolves to a dynamic type,
@@ -37,11 +50,20 @@ final class ApkViewModel {
     // MARK: - Loading
 
     func load() async {
+        guard !isBusy else { return }
         phase = .loading
+        listFailed = false
         defer { phase = .idle }
+
         do {
-            packages = try await apk.installedPackages()
+            packages = try await withTimeout(AppConstants.packageListTimeout) { [apk] in
+                try await apk.installedPackages()
+            }
         } catch {
+            // The list is a convenience; installing still works without it, so this is
+            // reported inline with a retry rather than as a dead end.
+            listFailed = true
+            packages = []
             report(error)
         }
     }

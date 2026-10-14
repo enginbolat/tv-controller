@@ -89,7 +89,11 @@ struct ApkView: View {
                 .font(Theme.Fonts.caption())
                 .foregroundStyle(Theme.Colors.textSecondary)
 
-            if viewModel.packages.isEmpty {
+            if viewModel.listFailed {
+                retryRow
+            } else if viewModel.isLoadingList {
+                label(L10n.Apk.loading)
+            } else if viewModel.packages.isEmpty {
                 label(L10n.Apk.empty)
             } else {
                 ForEach(viewModel.packages) { package in
@@ -97,6 +101,23 @@ struct ApkView: View {
                 }
             }
         }
+    }
+
+    /// Listing can fail while installing still works, so this explains itself and offers
+    /// another go instead of leaving an empty list that looks like an empty TV.
+    private var retryRow: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.mediumSpacing) {
+            label(L10n.Apk.listFailed)
+            Button(L10n.Apk.refresh) {
+                Task { await viewModel.load() }
+            }
+            .font(Theme.Fonts.label())
+            .foregroundStyle(Theme.Colors.accent)
+            .buttonStyle(.plain)
+        }
+        .padding(Theme.Spacing.mediumSpacing)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.Colors.surface, in: .rect(cornerRadius: Theme.Radius.smallButton))
     }
 
     private func row(for package: InstalledPackage) -> some View {

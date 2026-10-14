@@ -27,9 +27,7 @@ final class AdbStream {
     func read() async throws -> Data? {
         if !inbox.isEmpty { return inbox.removeFirst() }
         if isClosed { return nil }
-        return try await withCheckedThrowingContinuation { continuation in
-            waiter = continuation
-        }
+        return try await cancellable(\.waiter) { self.waiter = $0 }
     }
 
     /// Everything the device writes until it closes the stream.
@@ -103,16 +101,44 @@ final class AdbStream {
     }
 
     func awaitOpen() async throws {
-        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-            openWaiter = continuation
-        }
+        try await cancellableVoid { self.openWaiter = $0 }
     }
 
     private var writeAck: CheckedContinuation<Void, Error>?
 
     private func waitForWriteAck() async throws {
-        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-            writeAck = continuation
+        try await cancellableVoid { self.writeAck = $0 }
+    }
+
+    // MARK: - Cancellation
+
+    /// Every wait here must answer cancellation. A timeout cancels its task and then waits
+    /// for it, so a continuation that ignores cancellation hangs the caller for good.
+    private func cancellable(
+        _ keyPath: ReferenceWritableKeyPath<AdbStream, CheckedContinuation<Data?, Error>?>,
+        install: @escaping (CheckedContinuation<Data?, Error>) -> Void
+    ) async throws -> Data? {
+        try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { install($0) }
+        } onCancel: {
+            Task { @MainActor in
+                self[keyPath: keyPath]?.resume(throwing: CancellationError())
+                self[keyPath: keyPath] = nil
+            }
+        }
+    }
+
+    private func cancellableVoid(
+        install: @escaping (CheckedContinuation<Void, Error>) -> Void
+    ) async throws {
+        var stored: CheckedContinuation<Void, Error>?
+        try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                stored = continuation
+                install(continuation)
+            }
+        } onCancel: {
+            Task { @MainActor in stored?.resume(throwing: CancellationError()); stored = nil }
         }
     }
 }

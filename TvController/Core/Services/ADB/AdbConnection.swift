@@ -33,6 +33,8 @@ final class AdbConnection {
     var waiter: CheckedContinuation<AdbMessage, Error>?
     var opened: CheckedContinuation<Void, Error>?
     var isFinished = false
+    /// Why the socket is still waiting, used to explain a connect timeout.
+    var lastWaitingReason: String?
 
     /// Open streams, keyed by the id we assigned. Device packets name it in arg1.
     var streams: [UInt32: AdbStream] = [:]
@@ -122,6 +124,7 @@ final class AdbConnection {
         case authorizationRejected
         case timedOut
         case streamRefused
+        case unreachable(String?)
 
         var errorDescription: String? {
             switch self {
@@ -129,7 +132,25 @@ final class AdbConnection {
             case .authorizationRejected: return L10n.Adb.errorRejected
             case .timedOut: return L10n.Adb.errorTimeout
             case .streamRefused: return L10n.Adb.errorStreamRefused
+            case .unreachable(let reason): return L10n.Adb.errorUnreachable(reason)
             }
+        }
+    }
+}
+
+extension AdbConnection {
+    /// Whether waiting longer could possibly help.
+    ///
+    /// A refusal or an unreachable network is an answer, not a delay: nothing about retrying
+    /// the same address changes it. Everything else, such as Wi-Fi still associating, is
+    /// worth waiting out.
+    nonisolated static func isHopeless(_ error: NWError) -> Bool {
+        guard case .posix(let code) = error else { return false }
+        switch code {
+        case .ECONNREFUSED, .EHOSTUNREACH, .ENETUNREACH, .EHOSTDOWN, .ENETDOWN:
+            return true
+        default:
+            return false
         }
     }
 }

@@ -15,11 +15,40 @@ extension AdbConnection {
             Task { @MainActor in self.handle(state) }
         }
 
-        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-            opened = continuation
-            connection.start(queue: .main)
+        do {
+            try await withTimeout(AdbConstants.connectTimeout) { [weak self] in
+                guard let self else { throw AdbError.closed }
+                try await self.awaitReady(starting: connection)
+            }
+        } catch is TimeoutError {
+            // Network.framework parks an unreachable host in `.waiting` and keeps retrying
+            // forever, so without this the whole screen waits with it.
+            let reason = lastWaitingReason
+            close()
+            throw AdbError.unreachable(reason)
         }
         receiveLoop()
+    }
+
+    /// Cancellation has to reach the continuation, or nothing above can ever give up on it:
+    /// a timeout cancels its task and then waits for it to finish, so a continuation that
+    /// ignores cancellation hangs the timeout along with everything behind it.
+    private func awaitReady(starting connection: NWConnection) async throws {
+        try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                guard !isFinished else {
+                    continuation.resume(throwing: AdbError.closed)
+                    return
+                }
+                opened = continuation
+                connection.start(queue: .main)
+            }
+        } onCancel: {
+            Task { @MainActor in
+                self.opened?.resume(throwing: CancellationError())
+                self.opened = nil
+            }
+        }
     }
 
     func send(_ message: AdbMessage) async throws {
@@ -61,17 +90,24 @@ extension AdbConnection {
     /// while its tail was still queued. Re-checking inside the continuation closes that gap,
     /// because nothing can interleave while this runs.
     private func awaitPacket() async throws -> AdbMessage {
-        try await withCheckedThrowingContinuation { continuation in
-            if let buffered = takeBuffered() {
-                continuation.resume(returning: buffered)
-                return
+        try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                if let buffered = takeBuffered() {
+                    continuation.resume(returning: buffered)
+                    return
+                }
+                if isFinished {
+                    continuation.resume(throwing: AdbError.closed)
+                    return
+                }
+                assert(waiter == nil, "only the dispatch loop may read packets")
+                waiter = continuation
             }
-            if isFinished {
-                continuation.resume(throwing: AdbError.closed)
-                return
+        } onCancel: {
+            Task { @MainActor in
+                self.waiter?.resume(throwing: CancellationError())
+                self.waiter = nil
             }
-            assert(waiter == nil, "only the dispatch loop may read packets")
-            waiter = continuation
         }
     }
 
@@ -97,6 +133,19 @@ extension AdbConnection {
             opened?.resume(throwing: error)
             opened = nil
             fail(error)
+        case .waiting(let error):
+            // Network.framework does not treat this as a failure and will keep retrying.
+            // Some reasons will never resolve by waiting, though, so those end the attempt
+            // now instead of sitting out the whole timeout.
+            lastWaitingReason = error.localizedDescription
+            if AdbConnection.isHopeless(error) {
+                logger.notice("Giving up: \(error.localizedDescription, privacy: .public)")
+                opened?.resume(throwing: AdbError.unreachable(error.localizedDescription))
+                opened = nil
+                fail(AdbError.unreachable(error.localizedDescription))
+            } else {
+                logger.notice("Waiting to reach the TV: \(error.localizedDescription, privacy: .public)")
+            }
         case .cancelled:
             fail(AdbError.closed)
         default:

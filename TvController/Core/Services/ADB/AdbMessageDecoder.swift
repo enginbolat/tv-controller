@@ -77,6 +77,8 @@ nonisolated enum AdbConstants {
     /// Appended to the public key and shown on the TV's authorisation dialog.
     static let keyLabel = "TvController@iPhone"
     /// adbd answers each handshake step itself.
+    /// Opening the socket. A TV in standby never answers and never refuses.
+    static let connectTimeout: Duration = .seconds(8)
     static let handshakeTimeout: Duration = .seconds(10)
     /// The authorisation dialog waits on a person, so give it room.
     static let authorizationTimeout: Duration = .seconds(120)

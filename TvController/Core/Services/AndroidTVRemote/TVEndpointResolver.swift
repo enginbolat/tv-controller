@@ -35,6 +35,9 @@ enum TVEndpointResolver {
                     resumed.finish { continuation.resume(returning: host) }
                 case .failed(let error):
                     resumed.finish { continuation.resume(throwing: error) }
+                case .waiting(let error):
+                    // An unreachable service waits forever rather than failing, so give up.
+                    resumed.finish { continuation.resume(throwing: error) }
                 case .cancelled:
                     resumed.finish { continuation.resume(throwing: ResolveError.unresolved) }
                 default:

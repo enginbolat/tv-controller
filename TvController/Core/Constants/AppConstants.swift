@@ -57,6 +57,8 @@ nonisolated enum AppConstants {
     static let maxMessageLength = 1 << 20
     /// Bytes of each message logged as hex.
     static let logHexPrefixLength = 32
+    /// Reading the package list has to give up rather than leave the screen waiting.
+    static let packageListTimeout: Duration = .seconds(25)
 
     // Behaviour
     static let recentHistoryLimit = 4

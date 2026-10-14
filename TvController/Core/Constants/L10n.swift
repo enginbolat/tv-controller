@@ -86,6 +86,10 @@ nonisolated enum L10n {
         static let errorRejected = "TV hata ayıklama iznini reddetti. TV'deki kutuda \"İzin ver\" demelisin."
         static let errorTimeout = "TV ADB üzerinden yanıt vermedi."
         static let errorStreamRefused = "TV isteği reddetti."
+        static func errorUnreachable(_ reason: String?) -> String {
+            let detail = reason.map { " (\($0))" } ?? ""
+            return "TV'ye ADB ile ulaşılamadı\(detail). TV açık mı ve aynı ağda mı?"
+        }
         static func errorPushRefused(_ message: String) -> String { "TV dosyayı kabul etmedi: \(message)" }
         static func errorPushUnexpected(_ id: String) -> String { "TV beklenmeyen bir yanıt verdi: \(id)" }
         static func errorDeviceReported(_ reason: String) -> String { "TV reddetti: \(reason)" }
@@ -132,6 +136,7 @@ nonisolated enum L10n {
         static func errorNotAnApk(_ file: String) -> String { "\(file) bir APK dosyası değil." }
         static let successTitle = "Tamam"
         static let close = "Kapat"
+        static let listFailed = "TV'deki uygulama listesi alınamadı. APK kurmayı yine de deneyebilirsin."
     }
 
     enum Error {
