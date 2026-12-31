@@ -41,7 +41,7 @@ final class AppDependencies {
     @MainActor
     static func live() -> AppDependencies {
         do {
-            let controller = AndroidTVController(identity: try ClientIdentity.loadFromBundle())
+            let controller = AndroidTVController(identity: try ClientIdentity.loadOrCreate())
             return AppDependencies(tv: controller, androidTV: controller)
         } catch {
             Logger(subsystem: AppConstants.logSubsystem, category: "AndroidTVRemote")

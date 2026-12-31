@@ -24,6 +24,7 @@ final class AdbConnection {
 
     let host: NWEndpoint.Host
     let port: NWEndpoint.Port
+    let tlsIdentity: SecIdentity?
     let logger = Logger(subsystem: AppConstants.logSubsystem, category: AdbConstants.logCategory)
     private let key: AdbKey
 
@@ -41,10 +42,16 @@ final class AdbConnection {
     var nextLocalId: UInt32 = 0
     var dispatchTask: Task<Void, Never>?
 
-    init(host: NWEndpoint.Host, port: NWEndpoint.Port = NWEndpoint.Port(rawValue: AdbConstants.port)!, key: AdbKey) {
+    init(
+        host: NWEndpoint.Host,
+        port: NWEndpoint.Port = NWEndpoint.Port(rawValue: AdbConstants.port)!,
+        key: AdbKey,
+        tlsIdentity: SecIdentity? = nil
+    ) {
         self.host = host
         self.port = port
         self.key = key
+        self.tlsIdentity = tlsIdentity
     }
 
     // MARK: - Handshake

@@ -73,6 +73,23 @@ final class AdbApkManager: ApkManaging {
         try await service().uninstall(package: package.packageName)
     }
 
+    func pairWireless(code: String) async throws {
+        let preferredHost = try? await resolvedHost()
+        guard let service = await AdbWirelessDiscovery.findService(
+            type: AdbConstants.tlsPairingService,
+            preferredHost: preferredHost,
+            timeout: AdbConstants.pairingTimeout
+        ) else {
+            throw AdbPairingClient.PairingError.serviceNotFound
+        }
+
+        let key = try self.key ?? AdbKey.loadOrCreate()
+        self.key = key
+        let pairingClient = AdbPairingClient(host: service.host, port: service.port, key: key)
+        try await pairingClient.pair(code: code)
+        disconnect()
+    }
+
     // MARK: - Connection
 
     private func service() async throws -> AdbPackageService {
@@ -84,7 +101,24 @@ final class AdbApkManager: ApkManaging {
 
         let key = try self.key ?? AdbKey.loadOrCreate()
         self.key = key
-        let connection = AdbConnection(host: try await resolvedHost(), key: key)
+
+        let preferredHost = try? await resolvedHost()
+        let connection: AdbConnection
+        if let tlsService = await AdbWirelessDiscovery.findService(
+            type: AdbConstants.tlsConnectService,
+            preferredHost: preferredHost,
+            timeout: AdbConstants.tlsDiscoveryTimeout
+        ) {
+            logger.info("Connecting to wireless ADB over TLS on port \(tlsService.port.rawValue, privacy: .public)")
+            connection = AdbConnection(
+                host: tlsService.host,
+                port: tlsService.port,
+                key: key,
+                tlsIdentity: try key.tlsIdentity()
+            )
+        } else {
+            connection = AdbConnection(host: try await resolvedHost(), key: key)
+        }
         self.connection = connection
 
         let watcher = Task { @MainActor [weak self] in

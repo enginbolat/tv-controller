@@ -18,6 +18,7 @@ struct TVEvent: Identifiable {
         case volume(Int)
         case power(PowerState)
         case launchApp(String)
+        case currentApp(String)
         case textFieldFocus(TextFieldContext)
     }
 }
@@ -31,6 +32,7 @@ extension TVEvent.Payload {
         case .volume(let value): return "VOLUME(\(value))"
         case .power(let state): return "POWER(\(state))"
         case .launchApp(let name): return "LAUNCH(\(name))"
+        case .currentApp(let package): return "APP(\(package))"
         case .textFieldFocus(let context): return "FOCUS(\(context.label))"
         }
     }

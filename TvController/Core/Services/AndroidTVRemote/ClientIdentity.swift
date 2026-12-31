@@ -17,6 +17,88 @@ struct ClientIdentity {
     /// device already has. It is not a secret; see the note in STEP2 follow-ups.
     private static let passphrase = "tvcontroller"
 
+    /// Loads the device's per-install client identity from the Keychain, generating a fresh
+    /// 2048-bit RSA keypair and self-signed certificate on first launch.
+    static func loadOrCreate() throws -> ClientIdentity {
+        if let existing = try loadFromKeychain() {
+            return existing
+        }
+        return try createInKeychain()
+    }
+
+    private static func loadFromKeychain() throws -> ClientIdentity? {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassIdentity,
+            kSecAttrLabel as String: AppConstants.clientIdentityLabel,
+            kSecReturnRef as String: true,
+            kSecMatchLimit as String: kSecMatchLimitOne,
+        ]
+        var item: CFTypeRef?
+        let status = SecItemCopyMatching(query as CFDictionary, &item)
+        if status == errSecItemNotFound { return nil }
+        guard status == errSecSuccess, let rawIdentity = item else {
+            throw IdentityError.importFailed(status)
+        }
+        let identity = rawIdentity as! SecIdentity
+        var certificate: SecCertificate?
+        let certStatus = SecIdentityCopyCertificate(identity, &certificate)
+        guard certStatus == errSecSuccess, let certificate else {
+            throw IdentityError.importFailed(certStatus)
+        }
+        return ClientIdentity(identity: identity, certificate: certificate)
+    }
+
+    private static func createInKeychain() throws -> ClientIdentity {
+        let tag = Data(AppConstants.clientIdentityKeyTag.utf8)
+
+        // Clean up any orphaned key or certificate left by an interrupted setup.
+        SecItemDelete([
+            kSecClass as String: kSecClassCertificate,
+            kSecAttrLabel as String: AppConstants.clientIdentityLabel,
+        ] as CFDictionary)
+        SecItemDelete([
+            kSecClass as String: kSecClassKey,
+            kSecAttrApplicationTag as String: tag,
+        ] as CFDictionary)
+
+        let keyAttributes: [String: Any] = [
+            kSecAttrKeyType as String: kSecAttrKeyTypeRSA,
+            kSecAttrKeySizeInBits as String: 2048,
+            kSecPrivateKeyAttrs as String: [
+                kSecAttrIsPermanent as String: true,
+                kSecAttrApplicationTag as String: tag,
+                kSecAttrLabel as String: AppConstants.clientIdentityLabel,
+                kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
+            ],
+        ]
+
+        var keyError: Unmanaged<CFError>?
+        guard let privateKey = SecKeyCreateRandomKey(keyAttributes as CFDictionary, &keyError) else {
+            throw IdentityError.keyGenerationFailed
+        }
+
+        let certificate = try SelfSignedCertificate.generate(
+            commonName: AppConstants.clientName,
+            privateKey: privateKey
+        )
+
+        let addCertQuery: [String: Any] = [
+            kSecClass as String: kSecClassCertificate,
+            kSecValueRef as String: certificate,
+            kSecAttrLabel as String: AppConstants.clientIdentityLabel,
+            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
+        ]
+        let addStatus = SecItemAdd(addCertQuery as CFDictionary, nil)
+        guard addStatus == errSecSuccess else {
+            throw IdentityError.importFailed(addStatus)
+        }
+
+        guard let created = try loadFromKeychain() else {
+            throw IdentityError.noIdentityInArchive
+        }
+        return created
+    }
+
     static func loadFromBundle(_ bundle: Bundle = .main) throws -> ClientIdentity {
         guard let url = bundle.url(forResource: resourceName, withExtension: resourceExtension) else {
             throw IdentityError.missingBundleResource
@@ -60,6 +142,7 @@ struct ClientIdentity {
         case missingBundleResource
         case importFailed(OSStatus)
         case noIdentityInArchive
+        case keyGenerationFailed
     }
 }
 

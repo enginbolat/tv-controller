@@ -15,6 +15,7 @@ final class RemoteClient {
         case started(isOn: Bool)
         case volume(TVVolume)
         case currentApp(String)
+        case textFieldFocus(TextFieldContext)
     }
 
     var onUpdate: ((Update) -> Void)?
@@ -28,6 +29,8 @@ final class RemoteClient {
 
     /// Narrowed to what the TV actually supports when `remote_configure` arrives.
     private var activeFeatures = RemoteFeature.requested
+    private var imeCounter: Int32 = 0
+    private var imeFieldCounter: Int32 = 0
     private var readTask: Task<Void, Never>?
     private var watchdog: Task<Void, Never>?
     private var startWaiter: CheckedContinuation<Void, Error>?
@@ -117,6 +120,40 @@ final class RemoteClient {
         try await transmit(message)
     }
 
+    /// Sends text into the TV's active input method via `remote_ime_batch_edit`.
+    func sendText(_ text: String) async throws {
+        guard !text.isEmpty else { return }
+        guard activeFeatures.contains(.ime) else { throw RemoteError.imeUnsupported }
+        let message = Self.makeTextMessage(
+            text,
+            imeCounter: imeCounter,
+            fieldCounter: imeFieldCounter
+        )
+        try await transmit(message)
+    }
+
+    nonisolated static func makeTextMessage(
+        _ text: String,
+        imeCounter: Int32,
+        fieldCounter: Int32
+    ) -> Remote_RemoteMessage {
+        let position = Int32(max(0, text.utf16.count - 1))
+        var imeObject = Remote_RemoteImeObject()
+        imeObject.start = position
+        imeObject.end = position
+        imeObject.value = text
+
+        var editInfo = Remote_RemoteEditInfo()
+        editInfo.insert = 1
+        editInfo.textFieldStatus = imeObject
+
+        var message = Remote_RemoteMessage()
+        message.remoteImeBatchEdit.imeCounter = imeCounter
+        message.remoteImeBatchEdit.fieldCounter = fieldCounter
+        message.remoteImeBatchEdit.editInfo = [editInfo]
+        return message
+    }
+
     private func send(_ keyCode: Remote_RemoteKeyCode, direction: Remote_RemoteDirection) async throws {
         guard activeFeatures.contains(.key) else { throw RemoteError.keysUnsupported }
         var message = Remote_RemoteMessage()
@@ -157,7 +194,20 @@ final class RemoteClient {
         } else if message.hasRemoteSetActive {
             reply.remoteSetActive.active = activeFeatures.rawValue
         } else if message.hasRemoteImeKeyInject {
-            onUpdate?(.currentApp(message.remoteImeKeyInject.appInfo.appPackage))
+            let inject = message.remoteImeKeyInject
+            onUpdate?(.currentApp(inject.appInfo.appPackage))
+            if inject.hasTextFieldStatus {
+                let status = inject.textFieldStatus
+                imeFieldCounter = status.counterField
+                onUpdate?(.textFieldFocus(TextFieldContext(label: status.label, value: status.value)))
+            }
+        } else if message.hasRemoteImeBatchEdit {
+            imeCounter = message.remoteImeBatchEdit.imeCounter
+            imeFieldCounter = message.remoteImeBatchEdit.fieldCounter
+        } else if message.hasRemoteImeShowRequest {
+            let status = message.remoteImeShowRequest.remoteTextFieldStatus
+            imeFieldCounter = status.counterField
+            onUpdate?(.textFieldFocus(TextFieldContext(label: status.label, value: status.value)))
         } else if message.hasRemoteSetVolumeLevel {
             let level = message.remoteSetVolumeLevel
             let value = TVVolume(

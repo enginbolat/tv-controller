@@ -12,10 +12,15 @@ protocol ApkManaging {
     func install(apkAt url: URL, progress: @escaping (Double) -> Void) async throws
 
     func uninstall(_ package: InstalledPackage) async throws
+
+    /// Pairs with the TV over Android 11+ wireless debugging (`_adb-tls-pairing._tcp`).
+    func pairWireless(code: String) async throws
 }
 
 extension ApkManaging {
     func install(apkAt url: URL) async throws {
         try await install(apkAt: url, progress: { _ in })
     }
+
+    func pairWireless(code: String) async throws {}
 }

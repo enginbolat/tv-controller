@@ -14,9 +14,8 @@ struct RemoteFeature: OptionSet {
     static let volume = RemoteFeature(rawValue: 1 << 6)
     static let appLink = RemoteFeature(rawValue: 1 << 9)
 
-    /// What this app asks for. IME and voice are left out: the keyboard still runs on the
-    /// mock, and IME is only needed to learn the foreground app.
-    static let requested: RemoteFeature = [.ping, .key, .power, .volume, .appLink]
+    /// What this app asks for. Voice is left out until audio capture is wired up.
+    static let requested: RemoteFeature = [.ping, .key, .ime, .power, .volume, .appLink]
 }
 
 /// Volume as the TV reports it in `remote_set_volume_level`.
@@ -30,11 +29,13 @@ enum RemoteError: LocalizedError, Equatable {
     /// No stored fingerprint, so the session would have to trust the TV blindly.
     case notPaired
     case keysUnsupported
+    case imeUnsupported
 
     var errorDescription: String? {
         switch self {
         case .notPaired: return L10n.Pairing.errorNotPaired
         case .keysUnsupported: return L10n.Pairing.errorKeysUnsupported
+        case .imeUnsupported: return L10n.Keyboard.errorUnsupported
         }
     }
 }

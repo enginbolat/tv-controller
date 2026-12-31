@@ -54,7 +54,7 @@ final class PairingViewModel {
 
     /// The real client: resolves the service to a host, then opens the pairing port.
     static func liveClient(for tv: DiscoveredTV) async throws -> PairingClient {
-        try await PairingClient.connecting(to: tv, identity: try ClientIdentity.loadFromBundle())
+        try await PairingClient.connecting(to: tv, identity: try ClientIdentity.loadOrCreate())
     }
 
     // MARK: - Intents

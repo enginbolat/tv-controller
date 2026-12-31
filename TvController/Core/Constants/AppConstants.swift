@@ -15,6 +15,8 @@ nonisolated enum AppConstants {
     static let pairingPort: UInt16 = 6467
     static let bonjourServiceType = "_androidtvremote2._tcp"
     static let keychainService = "dev.enginbolat.TvController.tv-fingerprints"
+    static let clientIdentityLabel = "dev.enginbolat.TvController.client-identity"
+    static let clientIdentityKeyTag = "dev.enginbolat.TvController.client-identity-key"
     /// Name of the TV this install is paired with. The fingerprint itself lives in the
     /// keychain; this is only which TV to look for.
     static let pairedTVNameKey = "pairedTVName"
@@ -72,4 +74,8 @@ nonisolated enum AppConstants {
     static let touchpadSwipeStep: CGFloat = 44
     /// Lines allowed for an app tile caption.
     static let appNameLineLimit = 1
+    /// Hold duration before a remote key transitions from a short tap into a continuous press.
+    static let longPressDelay: Duration = .milliseconds(300)
+    /// Brief pause after a Siri background command so the TLS frame flushes before closing.
+    static let siriFlushDelay: Duration = .milliseconds(150)
 }

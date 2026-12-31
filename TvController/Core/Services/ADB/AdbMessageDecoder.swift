@@ -84,4 +84,10 @@ nonisolated enum AdbConstants {
     static let authorizationTimeout: Duration = .seconds(120)
     /// A long-running stream may legitimately sit quiet, for instance a big install.
     static let streamIdleTimeout: Duration = .seconds(600)
+    /// Bonjour types for Android 11+ wireless debugging.
+    static let tlsPairingService = "_adb-tls-pairing._tcp"
+    static let tlsConnectService = "_adb-tls-connect._tcp"
+    static let tlsIdentityLabel = "dev.enginbolat.TvController.adb-tls-identity"
+    static let tlsDiscoveryTimeout: Duration = .seconds(3)
+    static let pairingTimeout: Duration = .seconds(15)
 }

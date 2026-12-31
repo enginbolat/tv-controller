@@ -68,9 +68,18 @@ struct RemoteView: View {
     private var header: some View {
         HStack {
             VStack(alignment: .leading, spacing: Theme.Spacing.titleSpacing) {
-                Text(viewModel.roomName)
-                    .font(Theme.Fonts.caption())
-                    .foregroundStyle(Theme.Colors.textSecondary)
+                HStack(spacing: Theme.Spacing.smallSpacing) {
+                    Text(viewModel.roomName)
+                        .font(Theme.Fonts.caption())
+                        .foregroundStyle(Theme.Colors.textSecondary)
+
+                    if let appName = viewModel.currentAppName {
+                        Text("· \(appName)")
+                            .font(Theme.Fonts.caption())
+                            .foregroundStyle(Theme.Colors.accent)
+                            .lineLimit(AppConstants.appNameLineLimit)
+                    }
+                }
 
                 HStack(spacing: Theme.Spacing.searchPadding) {
                     Text(viewModel.tvName)
@@ -119,7 +128,9 @@ struct RemoteView: View {
             DPadView(
                 diameter: Theme.Size.dPadDiameter,
                 onDirection: viewModel.press,
-                onOk: { viewModel.press(.ok) }
+                onOk: { viewModel.press(.ok) },
+                onDirectionLongPressStart: viewModel.beginLongPress,
+                onDirectionLongPressEnd: viewModel.endLongPress
             )
             navigationRow
             volumeRow
@@ -145,9 +156,12 @@ struct RemoteView: View {
 
     private var volumeRow: some View {
         HStack(spacing: Theme.Spacing.mediumSpacing) {
-            RemoteButtonView(iconName: Icons.volumeDown) {
-                viewModel.changeVolume(by: -AppConstants.volumeStep)
-            }
+            RemoteButtonView(
+                iconName: Icons.volumeDown,
+                action: { viewModel.changeVolume(by: -AppConstants.volumeStep) },
+                onLongPressStart: { viewModel.beginLongPress(.volumeDown) },
+                onLongPressEnd: { viewModel.endLongPress(.volumeDown) }
+            )
             .accessibilityLabel(L10n.Remote.volumeDown)
 
             VStack(spacing: Theme.Spacing.smallSpacing) {
@@ -163,9 +177,12 @@ struct RemoteView: View {
             .frame(height: Theme.Size.remoteButtonHeight)
             .background(Theme.Colors.surface, in: .rect(cornerRadius: Theme.Radius.largeButton))
 
-            RemoteButtonView(iconName: Icons.volumeUp) {
-                viewModel.changeVolume(by: AppConstants.volumeStep)
-            }
+            RemoteButtonView(
+                iconName: Icons.volumeUp,
+                action: { viewModel.changeVolume(by: AppConstants.volumeStep) },
+                onLongPressStart: { viewModel.beginLongPress(.volumeUp) },
+                onLongPressEnd: { viewModel.endLongPress(.volumeUp) }
+            )
             .accessibilityLabel(L10n.Remote.volumeUp)
 
             RemoteButtonView(iconName: Icons.mute, isAccented: viewModel.isMuted) {
@@ -177,18 +194,23 @@ struct RemoteView: View {
 
     private var textInput: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.smallSpacing) {
-            Text(L10n.Keyboard.tvFieldActive)
+            Text(viewModel.textFieldContext.isActive ? L10n.Keyboard.tvFieldActive : L10n.Keyboard.title)
                 .font(Theme.Fonts.caption())
-                .foregroundStyle(Theme.Colors.textSecondary)
+                .foregroundStyle(
+                    viewModel.textFieldContext.isActive ? Theme.Colors.accent : Theme.Colors.textSecondary
+                )
 
             HStack(spacing: Theme.Spacing.searchPadding) {
                 Image(systemName: Icons.keyboard)
-                    .foregroundStyle(Theme.Colors.textSecondary)
+                    .foregroundStyle(
+                        viewModel.textFieldContext.isActive ? Theme.Colors.accent : Theme.Colors.textSecondary
+                    )
 
                 TextField(L10n.Keyboard.placeholder, text: $viewModel.draftText)
                     .textFieldStyle(.plain)
                     .font(Theme.Fonts.label())
                     .autocorrectionDisabled()
+                    .submitLabel(.send)
                     .onSubmit(viewModel.submitText)
 
                 Button(action: viewModel.submitText) {

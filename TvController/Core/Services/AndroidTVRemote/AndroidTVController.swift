@@ -23,6 +23,7 @@ final class AndroidTVController: TVControlling {
     private var continuations: [UUID: AsyncStream<TVEvent>.Continuation] = [:]
     /// The TV's own volume scale, learned from the first `remote_set_volume_level`.
     private var volume: TVVolume?
+    private var currentApp: String?
 
     init(
         identity: ClientIdentity,
@@ -106,6 +107,18 @@ final class AndroidTVController: TVControlling {
         emit(.power(.off))
     }
 
+    /// Drops the session, stored fingerprint, and remembered IP so the next tap pairs fresh.
+    func forget(_ tvName: String) {
+        disconnect()
+        if !tvName.isEmpty {
+            store.forget(tvName)
+            Self.forgetHost(for: tvName)
+        }
+        if cachedHost?.tvName == tvName {
+            cachedHost = nil
+        }
+    }
+
     /// Browsing is asynchronous and the service may not be up yet, so wait for the name
     /// to appear rather than taking whatever the first callback happens to hold.
     private func findTV(named name: String) async throws -> DiscoveredTV {
@@ -132,8 +145,11 @@ final class AndroidTVController: TVControlling {
             if wasMuted != value.isMuted {
                 emit(.key(.mute))
             }
-        case .currentApp:
-            break
+        case .currentApp(let package):
+            currentApp = package
+            emit(.currentApp(package))
+        case .textFieldFocus(let context):
+            emit(.textFieldFocus(context))
         }
     }
 
@@ -163,6 +179,9 @@ final class AndroidTVController: TVControlling {
                     continuation.yield(TVEvent(payload: .key(.mute)))
                 }
             }
+            if let currentApp {
+                continuation.yield(TVEvent(payload: .currentApp(currentApp)))
+            }
         }
     }
 
@@ -176,6 +195,16 @@ final class AndroidTVController: TVControlling {
     func sendKey(_ key: RemoteKey) async throws {
         guard let client else { throw TVControlError.notConnected }
         try await client.press(key.keyCode)
+    }
+
+    func beginLongPress(_ key: RemoteKey) async throws {
+        guard let client else { throw TVControlError.notConnected }
+        try await client.beginLongPress(key.keyCode)
+    }
+
+    func endLongPress(_ key: RemoteKey) async throws {
+        guard let client else { throw TVControlError.notConnected }
+        try await client.endLongPress(key.keyCode)
     }
 
     /// The protocol has no "set volume to N": the TV owns the scale and only accepts
@@ -195,7 +224,8 @@ final class AndroidTVController: TVControlling {
     }
 
     func sendText(_ text: String) async throws {
-        logNotSupported("sendText")
+        guard let client else { throw TVControlError.notConnected }
+        try await client.sendText(text)
     }
 
     func moveCursor(_ delta: CursorDelta) async throws {

@@ -48,9 +48,11 @@ nonisolated enum L10n {
     }
 
     enum Keyboard {
+        static let title = "Klavye"
         static let tvFieldActive = "TV'de yazı alanı aktif"
         static let placeholder = "TV'ye yaz"
         static let send = "Metni gönder"
+        static let errorUnsupported = "TV klavye girişini (IME) desteklemiyor."
     }
 
     enum Pairing {
@@ -104,11 +106,22 @@ nonisolated enum L10n {
         static func errorKeySize(_ bits: Int) -> String {
             "ADB yalnızca 2048 bit RSA anahtarı kabul ediyor (\(bits) bit bulundu)."
         }
+        static let errorPairingNotFound = "TV'de Kablosuz Hata Ayıklama eşleştirme ekranı bulunamadı. TV'de Ayarlar > Geliştirici Seçenekleri > Kablosuz Hata Ayıklama > Eşleştirme koduyla cihaz eşleştir ekranını aç."
+        static let errorPairingCode = "Eşleştirme kodu 6 haneli bir sayı olmalı."
+        static let errorPairingCodeWrong = "Eşleştirme kodu doğrulanamadı. TV'deki 6 haneli kodu kontrol edip tekrar dene."
+        static let errorPairingFailed = "Kablosuz hata ayıklama eşleştirmesi tamamlanamadı."
     }
 
     enum Apk {
         static let title = "Uygulama Yönetimi"
         static let pickButton = "Telefondan APK Seç"
+        static let pairWirelessButton = "Kablosuz Hata Ayıklama Eşleştir"
+        static let pairWirelessTitle = "Kablosuz Hata Ayıklama"
+        static let pairWirelessPrompt = "TV'de Geliştirici Seçenekleri > Kablosuz Hata Ayıklama > Eşleştirme koduyla cihaz eşleştir ekranındaki 6 haneli kodu gir."
+        static let pairWirelessPlaceholder = "123456"
+        static let pairWirelessConfirm = "Eşleştir"
+        static let pairingWireless = "Kablosuz hata ayıklama eşleştiriliyor…"
+        static let pairedWireless = "Kablosuz hata ayıklama eşleştirildi."
         static let installedSection = "TV'de kurulu uygulamalar"
         static let empty = "TV'de kullanıcı tarafından kurulmuş uygulama yok."
         static let loading = "Liste alınıyor…"
@@ -137,6 +150,10 @@ nonisolated enum L10n {
         static let successTitle = "Tamam"
         static let close = "Kapat"
         static let listFailed = "TV'deki uygulama listesi alınamadı. APK kurmayı yine de deneyebilirsin."
+    }
+
+    enum Siri {
+        static let errorNoPairedTV = "No TV is paired yet. Open TvController to pair your TV first."
     }
 
     enum Error {

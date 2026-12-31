@@ -1,13 +1,28 @@
 import Foundation
 import Network
 import OSLog
+import Security
 
-/// Socket plumbing for `AdbConnection`: one TCP connection, a packet decoder, and a
+/// Socket plumbing for `AdbConnection`: one TCP or TLS connection, a packet decoder, and a
 /// single-reader inbox. Kept apart from the handshake so each file stays readable.
 extension AdbConnection {
     func openSocket() async throws {
         let endpoint = NWEndpoint.hostPort(host: host, port: port)
-        let connection = NWConnection(to: endpoint, using: .tcp)
+        let parameters: NWParameters
+        if let tlsIdentity {
+            let tls = NWProtocolTLS.Options()
+            sec_protocol_options_set_min_tls_protocol_version(tls.securityProtocolOptions, .TLSv13)
+            if let secIdentity = sec_identity_create(tlsIdentity) {
+                sec_protocol_options_set_local_identity(tls.securityProtocolOptions, secIdentity)
+            }
+            sec_protocol_options_set_verify_block(tls.securityProtocolOptions, { _, _, completion in
+                completion(true)
+            }, .main)
+            parameters = NWParameters(tls: tls)
+        } else {
+            parameters = .tcp
+        }
+        let connection = NWConnection(to: endpoint, using: parameters)
         self.connection = connection
 
         connection.stateUpdateHandler = { [weak self] state in

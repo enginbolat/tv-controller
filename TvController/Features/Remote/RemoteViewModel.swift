@@ -49,6 +49,7 @@ final class RemoteViewModel {
     /// the TV never sent, and the TV owns the scale.
     var volume: Int?
     var isMuted = false
+    var currentAppName: String?
     var textFieldContext: TextFieldContext = .none
     var draftText = ""
     var errorMessage: String?
@@ -90,6 +91,8 @@ final class RemoteViewModel {
             isMuted.toggle()
         case .textFieldFocus(let context):
             textFieldContext = context
+        case .currentApp(let package):
+            currentAppName = KnownTVApps.displayName(forPackage: package)
         case .key, .command, .text, .launchApp:
             break
         }
@@ -108,6 +111,22 @@ final class RemoteViewModel {
 
     func press(_ key: RemoteKey) {
         perform { [tv] in try await tv.sendKey(key) }
+    }
+
+    func beginLongPress(_ direction: Direction) {
+        beginLongPress(direction.key)
+    }
+
+    func endLongPress(_ direction: Direction) {
+        endLongPress(direction.key)
+    }
+
+    func beginLongPress(_ key: RemoteKey) {
+        perform { [tv] in try await tv.beginLongPress(key) }
+    }
+
+    func endLongPress(_ key: RemoteKey) {
+        perform { [tv] in try await tv.endLongPress(key) }
     }
 
     /// The TV owns the volume scale and only accepts steps, so send a key and let the TV

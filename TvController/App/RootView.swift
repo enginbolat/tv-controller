@@ -79,7 +79,7 @@ struct RootView: View {
     }
 
     private func forgetTV() {
-        dependencies.androidTV?.disconnect()
+        dependencies.androidTV?.forget(pairedTVName)
         connectError = nil
         pairedTVName = ""
     }

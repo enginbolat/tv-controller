@@ -7,6 +7,7 @@ final class ApkViewModel {
     enum Phase: Equatable {
         case idle
         case loading
+        case pairingWireless
         /// Fraction of the APK pushed so far.
         case installing(progress: Double)
         case uninstalling(InstalledPackage)
@@ -27,7 +28,7 @@ final class ApkViewModel {
     /// pick button with it: choosing a file has nothing to do with knowing what is installed.
     var isBusy: Bool {
         switch phase {
-        case .installing, .uninstalling: return true
+        case .installing, .uninstalling, .pairingWireless: return true
         case .idle, .loading: return false
         }
     }
@@ -109,6 +110,18 @@ final class ApkViewModel {
             self.phase = .uninstalling(package)
             try await self.apk.uninstall(package)
             self.successMessage = L10n.Apk.uninstalled(package.displayName)
+            self.packages = try await self.apk.installedPackages()
+        }
+    }
+
+    // MARK: - Wireless ADB Pairing
+
+    func pairWireless(code: String) {
+        run {
+            self.phase = .pairingWireless
+            try await self.apk.pairWireless(code: code)
+            self.successMessage = L10n.Apk.pairedWireless
+            self.listFailed = false
             self.packages = try await self.apk.installedPackages()
         }
     }

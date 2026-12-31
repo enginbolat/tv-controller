@@ -21,12 +21,22 @@ protocol TVControlling {
 
     func setPower(_ state: PowerState) async throws
     func sendKey(_ key: RemoteKey) async throws
+    func beginLongPress(_ key: RemoteKey) async throws
+    func endLongPress(_ key: RemoteKey) async throws
     func setVolume(_ value: Int) async throws
     func sendText(_ text: String) async throws
     func moveCursor(_ delta: CursorDelta) async throws
     func tapCursor() async throws
     func launch(_ app: TVApp) async throws
     func getApps() async throws -> [TVApp]
+}
+
+extension TVControlling {
+    func beginLongPress(_ key: RemoteKey) async throws {
+        try await sendKey(key)
+    }
+
+    func endLongPress(_ key: RemoteKey) async throws {}
 }
 
 enum TVControlError: LocalizedError {

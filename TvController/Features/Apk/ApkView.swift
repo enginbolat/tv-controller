@@ -4,6 +4,8 @@ import SwiftUI
 struct ApkView: View {
     @State private var viewModel: ApkViewModel
     @State private var isPickingFile = false
+    @State private var isPairingWireless = false
+    @State private var wirelessCode = ""
 
     init(viewModel: ApkViewModel) {
         _viewModel = State(wrappedValue: viewModel)
@@ -30,6 +32,18 @@ struct ApkView: View {
             allowedContentTypes: [ApkViewModel.apkType],
             onCompletion: viewModel.handlePicked
         )
+        .alert(L10n.Apk.pairWirelessTitle, isPresented: $isPairingWireless) {
+            TextField(L10n.Apk.pairWirelessPlaceholder, text: $wirelessCode)
+                .keyboardType(.numberPad)
+            Button(L10n.Apk.cancel, role: .cancel) { wirelessCode = "" }
+            Button(L10n.Apk.pairWirelessConfirm) {
+                let code = wirelessCode
+                wirelessCode = ""
+                viewModel.pairWireless(code: code)
+            }
+        } message: {
+            Text(L10n.Apk.pairWirelessPrompt)
+        }
         .confirmationDialogs(viewModel: $viewModel)
     }
 
@@ -64,6 +78,8 @@ struct ApkView: View {
             EmptyView()
         case .loading:
             label(L10n.Apk.loading)
+        case .pairingWireless:
+            label(L10n.Apk.pairingWireless)
         case .installing(let progress):
             VStack(alignment: .leading, spacing: Theme.Spacing.smallSpacing) {
                 label(progress < 1 ? L10n.Apk.pushing(Int(progress * 100)) : L10n.Apk.installingOnTV)
@@ -108,12 +124,21 @@ struct ApkView: View {
     private var retryRow: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.mediumSpacing) {
             label(L10n.Apk.listFailed)
-            Button(L10n.Apk.refresh) {
-                Task { await viewModel.load() }
+            HStack(spacing: Theme.Spacing.largeSpacing) {
+                Button(L10n.Apk.pairWirelessButton) {
+                    isPairingWireless = true
+                }
+                .font(Theme.Fonts.label())
+                .foregroundStyle(Theme.Colors.accent)
+                .buttonStyle(.plain)
+
+                Button(L10n.Apk.refresh) {
+                    Task { await viewModel.load() }
+                }
+                .font(Theme.Fonts.label())
+                .foregroundStyle(Theme.Colors.textSecondary)
+                .buttonStyle(.plain)
             }
-            .font(Theme.Fonts.label())
-            .foregroundStyle(Theme.Colors.accent)
-            .buttonStyle(.plain)
         }
         .padding(Theme.Spacing.mediumSpacing)
         .frame(maxWidth: .infinity, alignment: .leading)
