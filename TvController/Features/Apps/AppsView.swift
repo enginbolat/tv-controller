@@ -3,6 +3,7 @@ import SwiftUI
 /// Searchable app launcher with a "recently used" row.
 struct AppsView: View {
     @State private var viewModel: AppsViewModel
+    #if !APP_STORE_BUILD
     @State private var isManagingApks = false
 
     /// Supplied once a TV is paired; without one there is nothing to install onto.
@@ -12,6 +13,11 @@ struct AppsView: View {
         _viewModel = State(wrappedValue: viewModel)
         self.apkManager = apkManager
     }
+    #else
+    init(viewModel: AppsViewModel) {
+        _viewModel = State(wrappedValue: viewModel)
+    }
+    #endif
 
     private var columns: [GridItem] {
         [GridItem(
@@ -22,9 +28,11 @@ struct AppsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.largeSpacing) {
+            #if !APP_STORE_BUILD
             if apkManager != nil {
                 manageButton
             }
+            #endif
 
             SearchField(
                 placeholder: L10n.Apps.searchPlaceholder,
@@ -63,6 +71,7 @@ struct AppsView: View {
         .task { await viewModel.load() }
     }
 
+    #if !APP_STORE_BUILD
     /// Opens the APK screen, which installs from the phone over ADB rather than launching
     /// something already on the TV.
     private var manageButton: some View {
@@ -97,6 +106,7 @@ struct AppsView: View {
             }
         }
     }
+    #endif
 
     private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.mediumSpacing) {

@@ -24,6 +24,7 @@ enum KnownTVApps {
     nonisolated static func displayName(forPackage package: String) -> String? {
         guard !package.isEmpty else { return nil }
         if launcherPackages.contains(package) { return nil }
+        if package == "com.android.tv.settings" { return L10n.Apps.settings }
         if let known = packageNames[package] { return known }
         return package.split(separator: ".").last.map { $0.capitalized }
     }
@@ -42,6 +43,5 @@ enum KnownTVApps {
         "com.disney.disneyplus": "Disney+",
         "com.spotify.tv.android": "Spotify",
         "com.android.vending": "Play Store",
-        "com.android.tv.settings": "Ayarlar",
     ]
 }

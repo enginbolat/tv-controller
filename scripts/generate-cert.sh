@@ -10,7 +10,7 @@ set -euo pipefail
 # or test the legacy bundle-loading path.
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-OUT_DIR="$REPO_ROOT/TvController/Resources"
+OUT_DIR="$REPO_ROOT/TvControllerTests/Fixtures"
 OUT_FILE="$OUT_DIR/client.p12"
 CLIENT_NAME="TvController"
 PASSPHRASE="tvcontroller"

@@ -1,170 +1,274 @@
 import Foundation
 
-/// Every user-facing string in the app.
+/// Every user-facing string in the app, automatically switching between Turkish and English
+/// based on the device's preferred language.
 nonisolated enum L10n {
+    private static var isTurkish: Bool {
+        Locale.preferredLanguages.first?.lowercased().hasPrefix("tr") == true
+    }
+
+    private static func text(_ tr: String, en: String) -> String {
+        isTurkish ? tr : en
+    }
+
     enum Remote {
-        static let room = "Salon"
-        static let tvName = "Next TV"
-        static let connected = "Bağlı"
-        static let disconnected = "Kapalı"
-        static let connecting = "Bağlanıyor"
-        static let powerOn = "TV'yi aç"
-        static let powerOff = "TV'yi kapat"
+        static var room: String { text("Salon", en: "Living Room") }
+        static var tvName: String { text("Demo TV", en: "Demo TV") }
+        static var connected: String { text("Bağlı", en: "Connected") }
+        static var disconnected: String { text("Kapalı", en: "Off") }
+        static var connecting: String { text("Bağlanıyor", en: "Connecting") }
+        static var powerOn: String { text("TV'yi aç", en: "Turn TV on") }
+        static var powerOff: String { text("TV'yi kapat", en: "Turn TV off") }
         static let ok = "OK"
-        static let okAccessibility = "Tamam"
-        static let up = "Yukarı"
-        static let down = "Aşağı"
-        static let left = "Sol"
-        static let right = "Sağ"
-        static let back = "Geri"
-        static let home = "Ana Sayfa"
-        static let menu = "Menü"
-        static let volume = "Ses"
-        static let muted = "Sessiz"
+        static var okAccessibility: String { text("Tamam", en: "OK") }
+        static var up: String { text("Yukarı", en: "Up") }
+        static var down: String { text("Aşağı", en: "Down") }
+        static var left: String { text("Sol", en: "Left") }
+        static var right: String { text("Sağ", en: "Right") }
+        static var back: String { text("Geri", en: "Back") }
+        static var home: String { text("Ana Sayfa", en: "Home") }
+        static var menu: String { text("Menü", en: "Menu") }
+        static var volume: String { text("Ses", en: "Volume") }
+        static var muted: String { text("Sessiz", en: "Muted") }
         /// Shown until the TV reports its level; the app never guesses a volume.
         static let volumeUnknown = "—"
-        static let volumeDown = "Sesi azalt"
-        static let volumeUp = "Sesi artır"
-        static let mute = "Sessize al"
+        static var volumeDown: String { text("Sesi azalt", en: "Volume down") }
+        static var volumeUp: String { text("Sesi artır", en: "Volume up") }
+        static var mute: String { text("Sessize al", en: "Mute") }
     }
 
     enum Modes {
-        static let keys = "Tuşlar"
+        static var keys: String { text("Tuşlar", en: "Remote") }
         static let touchpad = "Touchpad"
-        static let apps = "Uygulamalar"
+        static var apps: String { text("Uygulamalar", en: "Apps") }
     }
 
     enum Touchpad {
-        static let hint = "Sürükleyerek gezin, dokunarak seç"
+        static var hint: String {
+            text("Sürükleyerek gezin, dokunarak seç", en: "Swipe to navigate, tap to select")
+        }
     }
 
     enum Apps {
-        static let searchPlaceholder = "Uygulama ara"
-        static let clearSearch = "Aramayı temizle"
-        static let recents = "Son kullanılanlar"
-        static let all = "Tüm uygulamalar"
-        static let empty = "Sonuç bulunamadı"
-        static func launch(_ name: String) -> String { "\(name) uygulamasını aç" }
+        static var searchPlaceholder: String { text("Uygulama ara", en: "Search apps") }
+        static var clearSearch: String { text("Aramayı temizle", en: "Clear search") }
+        static var recents: String { text("Son kullanılanlar", en: "Recently used") }
+        static var all: String { text("Tüm uygulamalar", en: "All apps") }
+        static var empty: String { text("Sonuç bulunamadı", en: "No results") }
+        static var browser: String { text("Tarayıcı", en: "Browser") }
+        static var files: String { text("Dosyalar", en: "Files") }
+        static var gallery: String { text("Galeri", en: "Gallery") }
+        static var settings: String { text("Ayarlar", en: "Settings") }
+        static func launch(_ name: String) -> String {
+            text("\(name) uygulamasını aç", en: "Open \(name)")
+        }
     }
 
     enum Keyboard {
-        static let title = "Klavye"
-        static let tvFieldActive = "TV'de yazı alanı aktif"
-        static let placeholder = "TV'ye yaz"
-        static let send = "Metni gönder"
-        static let errorUnsupported = "TV klavye girişini (IME) desteklemiyor."
+        static var title: String { text("Klavye", en: "Keyboard") }
+        static var tvFieldActive: String { text("TV'de yazı alanı aktif", en: "TV text field active") }
+        static var placeholder: String { text("TV'ye yaz", en: "Type on TV") }
+        static var send: String { text("Metni gönder", en: "Send text") }
+        static var errorUnsupported: String {
+            text("TV klavye girişini (IME) desteklemiyor.", en: "TV does not support keyboard input (IME).")
+        }
     }
 
     enum Pairing {
-        static let title = "TV Eşleştir"
-        static let searching = "TV aranıyor…"
-        static let noTVs = "Ağda TV bulunamadı"
-        static let codePrompt = "TV'de görünen 6 haneli kodu gir"
+        static var title: String { text("TV Eşleştir", en: "Pair TV") }
+        static var searching: String { text("TV aranıyor…", en: "Searching for TVs…") }
+        static var noTVs: String { text("Ağda TV bulunamadı", en: "No TVs found on this Wi-Fi") }
+        static var codePrompt: String {
+            text("TV'de görünen 6 haneli kodu gir", en: "Enter the 6-character code shown on your TV")
+        }
         static let codePlaceholder = "A1B2C3"
-        static let pair = "Eşleştir"
-        static let cancel = "Vazgeç"
-        static let connecting = "TV'ye bağlanılıyor…"
-        static let forget = "TV'yi unut"
-        static let keepCurrent = "Vazgeç, mevcut TV'de kal"
-        static let changeTV = "TV değiştir"
-        static let paired = "Eşleştirildi"
-        static func pairWith(_ name: String) -> String { "\(name) ile eşleştir" }
-        static let errorCodeLength = "Kod 6 karakter olmalı."
-        static let errorCodeHex = "Kod yalnızca 0-9 ve A-F karakterleri içermeli."
-        static let errorCodeMismatch = "Kod doğrulanamadı. TV'deki kodu tekrar kontrol et."
-        static let errorConnectionClosed = "TV ile bağlantı kapandı."
-        static let errorFingerprintMismatch = "TV'nin sertifikası değişmiş. Güvenlik için bağlantı kesildi; yeniden eşleştir."
-        static let errorNoServerCertificate = "TV sertifikası alınamadı."
-        static let errorTimeout = "TV zamanında yanıt vermedi."
-        static let errorRejected = "TV eşleştirmeyi reddetti."
-        static let errorUnresolved = "TV'nin ağ adresi çözümlenemedi."
-        static let errorNotPaired = "Bu TV ile eşleştirilmemiş. Önce eşleştir."
-        static let errorKeysUnsupported = "TV tuş göndermeyi kabul etmiyor. TV'de Ayarlar > Uygulamalar > Android TV Remote Service > Depolama > Verileri temizle adımlarını dene."
+        static var pair: String { text("Eşleştir", en: "Pair") }
+        static var cancel: String { text("Vazgeç", en: "Cancel") }
+        static var connecting: String { text("TV'ye bağlanılıyor…", en: "Connecting to TV…") }
+        static var forget: String { text("TV'yi unut", en: "Forget TV") }
+        static var keepCurrent: String { text("Vazgeç, mevcut TV'de kal", en: "Keep current TV") }
+        static var changeTV: String { text("TV değiştir", en: "Switch TV") }
+        static var paired: String { text("Eşleştirildi", en: "Paired") }
+        static var tryDemo: String { text("Demo Modunu Dene", en: "Try Demo Mode") }
+        static func pairWith(_ name: String) -> String {
+            text("\(name) ile eşleştir", en: "Pair with \(name)")
+        }
+        static var errorCodeLength: String {
+            text("Kod 6 karakter olmalı.", en: "Code must be 6 characters.")
+        }
+        static var errorCodeHex: String {
+            text("Kod yalnızca 0-9 ve A-F karakterleri içermeli.", en: "Code may only contain 0-9 and A-F.")
+        }
+        static var errorCodeMismatch: String {
+            text("Kod doğrulanamadı. TV'deki kodu tekrar kontrol et.", en: "Code could not be verified. Check the code on your TV.")
+        }
+        static var errorConnectionClosed: String {
+            text("TV ile bağlantı kapandı.", en: "Connection to TV was closed.")
+        }
+        static var errorFingerprintMismatch: String {
+            text("TV'nin sertifikası değişmiş. Güvenlik için bağlantı kesildi; yeniden eşleştir.", en: "TV certificate changed. Disconnected for security; please pair again.")
+        }
+        static var errorNoServerCertificate: String {
+            text("TV sertifikası alınamadı.", en: "Could not read TV certificate.")
+        }
+        static var errorTimeout: String {
+            text("TV zamanında yanıt vermedi.", en: "TV did not respond in time.")
+        }
+        static var errorRejected: String {
+            text("TV eşleştirmeyi reddetti.", en: "TV rejected pairing.")
+        }
+        static var errorUnresolved: String {
+            text("TV'nin ağ adresi çözümlenemedi.", en: "Could not resolve TV address on the network.")
+        }
+        static var errorNotPaired: String {
+            text("Bu TV ile eşleştirilmemiş. Önce eşleştir.", en: "Not paired with this TV. Pair first.")
+        }
+        static var errorKeysUnsupported: String {
+            text(
+                "TV tuş göndermeyi kabul etmiyor. TV'de Ayarlar > Uygulamalar > Android TV Remote Service > Depolama > Verileri temizle adımlarını dene.",
+                en: "TV does not accept key input. Try clearing storage of Android TV Remote Service in TV Settings."
+            )
+        }
     }
 
     enum Adb {
-        static let errorKey = "ADB anahtarı hazırlanamadı."
-        static let errorClosed = "TV ile ADB bağlantısı kapandı."
-        static let errorRejected = "TV hata ayıklama iznini reddetti. TV'deki kutuda \"İzin ver\" demelisin."
-        static let errorTimeout = "TV ADB üzerinden yanıt vermedi."
-        static let errorStreamRefused = "TV isteği reddetti."
+        static var errorKey: String { text("ADB anahtarı hazırlanamadı.", en: "Could not prepare ADB key.") }
+        static var errorClosed: String { text("TV ile ADB bağlantısı kapandı.", en: "ADB connection closed.") }
+        static var errorRejected: String {
+            text("TV hata ayıklama iznini reddetti. TV'deki kutuda \"İzin ver\" demelisin.", en: "TV rejected debugging authorization. Tap Allow on the TV dialog.")
+        }
+        static var errorTimeout: String { text("TV ADB üzerinden yanıt vermedi.", en: "TV did not respond over ADB.") }
+        static var errorStreamRefused: String { text("TV isteği reddetti.", en: "TV refused the request.") }
         static func errorUnreachable(_ reason: String?) -> String {
             let detail = reason.map { " (\($0))" } ?? ""
-            return "TV'ye ADB ile ulaşılamadı\(detail). TV açık mı ve aynı ağda mı?"
+            return text(
+                "TV'ye ADB ile ulaşılamadı\(detail). TV açık mı ve aynı ağda mı?",
+                en: "Could not reach TV over ADB\(detail). Is the TV on and on the same Wi-Fi?"
+            )
         }
-        static func errorPushRefused(_ message: String) -> String { "TV dosyayı kabul etmedi: \(message)" }
-        static func errorPushUnexpected(_ id: String) -> String { "TV beklenmeyen bir yanıt verdi: \(id)" }
-        static func errorDeviceReported(_ reason: String) -> String { "TV reddetti: \(reason)" }
-        static func errorUnexpectedOutput(_ text: String) -> String { "Beklenmeyen yanıt: \(text)" }
-        static func errorInvalidPackage(_ name: String) -> String { "Geçersiz paket adı: \(name)" }
-        static let errorNoOutput = "TV hiçbir şey söylemedi."
-        static let theFile = "dosya"
+        static func errorPushRefused(_ message: String) -> String {
+            text("TV dosyayı kabul etmedi: \(message)", en: "TV refused the file: \(message)")
+        }
+        static func errorPushUnexpected(_ id: String) -> String {
+            text("TV beklenmeyen bir yanıt verdi: \(id)", en: "Unexpected TV response: \(id)")
+        }
+        static func errorDeviceReported(_ reason: String) -> String {
+            text("TV reddetti: \(reason)", en: "TV reported an error: \(reason)")
+        }
+        static func errorUnexpectedOutput(_ textValue: String) -> String {
+            text("Beklenmeyen yanıt: \(textValue)", en: "Unexpected output: \(textValue)")
+        }
+        static func errorInvalidPackage(_ name: String) -> String {
+            text("Geçersiz paket adı: \(name)", en: "Invalid package name: \(name)")
+        }
+        static var errorNoOutput: String { text("TV hiçbir şey söylemedi.", en: "TV returned no output.") }
+        static var theFile: String { text("dosya", en: "file") }
         static func errorPushIncomplete(sent: Int, expected: Int) -> String {
-            "Dosya TV'ye eksik gitti: \(sent) / \(expected) bayt. Dosya iCloud'da ise önce telefona indir."
+            text(
+                "Dosya TV'ye eksik gitti: \(sent) / \(expected) bayt. Dosya iCloud'da ise önce telefona indir.",
+                en: "Incomplete transfer: \(sent) / \(expected) bytes. Download the file from iCloud first."
+            )
         }
-        static let awaitingAuthorization = "TV'de çıkan \"Hata ayıklamaya izin verilsin mi?\" kutusunda İzin ver'e bas."
+        static var awaitingAuthorization: String {
+            text("TV'de çıkan \"Hata ayıklamaya izin verilsin mi?\" kutusunda İzin ver'e bas.", en: "Tap Allow on the TV's debugging authorization prompt.")
+        }
         static func errorKeySize(_ bits: Int) -> String {
-            "ADB yalnızca 2048 bit RSA anahtarı kabul ediyor (\(bits) bit bulundu)."
+            text("ADB yalnızca 2048 bit RSA anahtarı kabul ediyor (\(bits) bit bulundu).", en: "ADB requires a 2048-bit RSA key (found \(bits)-bit).")
         }
-        static let errorPairingNotFound = "TV'de Kablosuz Hata Ayıklama eşleştirme ekranı bulunamadı. TV'de Ayarlar > Geliştirici Seçenekleri > Kablosuz Hata Ayıklama > Eşleştirme koduyla cihaz eşleştir ekranını aç."
-        static let errorPairingCode = "Eşleştirme kodu 6 haneli bir sayı olmalı."
-        static let errorPairingCodeWrong = "Eşleştirme kodu doğrulanamadı. TV'deki 6 haneli kodu kontrol edip tekrar dene."
-        static let errorPairingFailed = "Kablosuz hata ayıklama eşleştirmesi tamamlanamadı."
+        static var errorPairingNotFound: String {
+            text(
+                "TV'de Kablosuz Hata Ayıklama eşleştirme ekranı bulunamadı. TV'de Ayarlar > Geliştirici Seçenekleri > Kablosuz Hata Ayıklama > Eşleştirme koduyla cihaz eşleştir ekranını aç.",
+                en: "Wireless Debugging pairing screen not found. Open Settings > Developer Options > Wireless Debugging > Pair device with pairing code on your TV."
+            )
+        }
+        static var errorPairingCode: String {
+            text("Eşleştirme kodu 6 haneli bir sayı olmalı.", en: "Pairing code must be a 6-digit number.")
+        }
+        static var errorPairingCodeWrong: String {
+            text("Eşleştirme kodu doğrulanamadı. TV'deki 6 haneli kodu kontrol edip tekrar dene.", en: "Could not verify pairing code. Check the 6-digit code on your TV.")
+        }
+        static var errorPairingFailed: String {
+            text("Kablosuz hata ayıklama eşleştirmesi tamamlanamadı.", en: "Wireless debugging pairing failed.")
+        }
     }
 
     enum Apk {
-        static let title = "Uygulama Yönetimi"
-        static let pickButton = "Telefondan APK Seç"
-        static let pairWirelessButton = "Kablosuz Hata Ayıklama Eşleştir"
-        static let pairWirelessTitle = "Kablosuz Hata Ayıklama"
-        static let pairWirelessPrompt = "TV'de Geliştirici Seçenekleri > Kablosuz Hata Ayıklama > Eşleştirme koduyla cihaz eşleştir ekranındaki 6 haneli kodu gir."
+        static var title: String { text("Uygulama Yönetimi", en: "App Manager") }
+        static var pickButton: String { text("Telefondan APK Seç", en: "Install APK from Files") }
+        static var pairWirelessButton: String { text("Kablosuz Hata Ayıklama Eşleştir", en: "Pair Wireless Debugging") }
+        static var pairWirelessTitle: String { text("Kablosuz Hata Ayıklama", en: "Wireless Debugging") }
+        static var pairWirelessPrompt: String {
+            text(
+                "TV'de Geliştirici Seçenekleri > Kablosuz Hata Ayıklama > Eşleştirme koduyla cihaz eşleştir ekranındaki 6 haneli kodu gir.",
+                en: "Enter the 6-digit code shown under Developer Options > Wireless Debugging > Pair device with pairing code on your TV."
+            )
+        }
         static let pairWirelessPlaceholder = "123456"
-        static let pairWirelessConfirm = "Eşleştir"
-        static let pairingWireless = "Kablosuz hata ayıklama eşleştiriliyor…"
-        static let pairedWireless = "Kablosuz hata ayıklama eşleştirildi."
-        static let installedSection = "TV'de kurulu uygulamalar"
-        static let empty = "TV'de kullanıcı tarafından kurulmuş uygulama yok."
-        static let loading = "Liste alınıyor…"
-        static let uninstall = "Kaldır"
-        static let refresh = "Yenile"
-        static let cancel = "Vazgeç"
+        static var pairWirelessConfirm: String { text("Eşleştir", en: "Pair") }
+        static var pairingWireless: String { text("Kablosuz hata ayıklama eşleştiriliyor…", en: "Pairing wireless debugging…") }
+        static var pairedWireless: String { text("Kablosuz hata ayıklama eşleştirildi.", en: "Wireless debugging paired.") }
+        static var installedSection: String { text("TV'de kurulu uygulamalar", en: "Installed apps on TV") }
+        static var empty: String { text("TV'de kullanıcı tarafından kurulmuş uygulama yok.", en: "No user-installed apps on TV.") }
+        static var loading: String { text("Liste alınıyor…", en: "Loading list…") }
+        static var uninstall: String { text("Kaldır", en: "Uninstall") }
+        static var refresh: String { text("Yenile", en: "Refresh") }
+        static var cancel: String { text("Vazgeç", en: "Cancel") }
 
-        static let installTitle = "Bu APK kurulsun mu?"
+        static var installTitle: String { text("Bu APK kurulsun mu?", en: "Install this APK?") }
         static func installMessage(_ file: String) -> String {
-            "\(file) televizyona kurulacak. Yalnızca kaynağına güvendiğin dosyaları kur."
+            text(
+                "\(file) televizyona kurulacak. Yalnızca kaynağına güvendiğin dosyaları kur.",
+                en: "\(file) will be installed on your TV. Only install files from trusted sources."
+            )
         }
-        static let installConfirm = "Kur"
+        static var installConfirm: String { text("Kur", en: "Install") }
 
-        static let uninstallTitle = "Uygulama kaldırılsın mı?"
+        static var uninstallTitle: String { text("Uygulama kaldırılsın mı?", en: "Uninstall app?") }
         static func uninstallMessage(_ name: String) -> String {
-            "\(name) televizyondan kaldırılacak. Uygulamanın verileri de silinir."
+            text(
+                "\(name) televizyondan kaldırılacak. Uygulamanın verileri de silinir.",
+                en: "\(name) and its data will be removed from your TV."
+            )
         }
-        static let uninstallConfirm = "Kaldır"
+        static var uninstallConfirm: String { text("Kaldır", en: "Uninstall") }
 
-        static func pushing(_ percent: Int) -> String { "Gönderiliyor… %\(percent)" }
-        static let installingOnTV = "TV'ye kuruluyor…"
-        static func removing(_ name: String) -> String { "\(name) kaldırılıyor…" }
-        static func installed(_ file: String) -> String { "\(file) kuruldu." }
-        static func uninstalled(_ name: String) -> String { "\(name) kaldırıldı." }
-        static func errorNotAnApk(_ file: String) -> String { "\(file) bir APK dosyası değil." }
-        static let successTitle = "Tamam"
-        static let close = "Kapat"
-        static let listFailed = "TV'deki uygulama listesi alınamadı. APK kurmayı yine de deneyebilirsin."
+        static func pushing(_ percent: Int) -> String { text("Gönderiliyor… %\(percent)", en: "Uploading… \(percent)%") }
+        static var installingOnTV: String { text("TV'ye kuruluyor…", en: "Installing on TV…") }
+        static func removing(_ name: String) -> String { text("\(name) kaldırılıyor…", en: "Removing \(name)…") }
+        static func installed(_ file: String) -> String { text("\(file) kuruldu.", en: "Installed \(file).") }
+        static func uninstalled(_ name: String) -> String { text("\(name) kaldırıldı.", en: "Uninstalled \(name).") }
+        static func errorNotAnApk(_ file: String) -> String { text("\(file) bir APK dosyası değil.", en: "\(file) is not an APK file.") }
+        static var successTitle: String { text("Tamam", en: "Done") }
+        static var close: String { text("Kapat", en: "Close") }
+        static var listFailed: String {
+            text(
+                "TV'deki uygulama listesi alınamadı. APK kurmayı yine de deneyebilirsin.",
+                en: "Could not load the installed app list. You can still pair or install an APK."
+            )
+        }
     }
 
     enum Siri {
-        static let errorNoPairedTV = "No TV is paired yet. Open TvController to pair your TV first."
+        static var errorNoPairedTV: String {
+            text(
+                "Henüz eşleştirilmiş bir TV yok. Önce TvController uygulamasından TV'ni eşleştir.",
+                en: "No TV is paired yet. Open TvController to pair your TV first."
+            )
+        }
     }
 
     enum Error {
-        static let title = "Hata"
-        static let dismiss = "Tamam"
-        static let notConnected = "TV bağlantısı yok."
+        static var title: String { text("Hata", en: "Error") }
+        static var dismiss: String { text("Tamam", en: "OK") }
+        static var notConnected: String { text("TV bağlantısı yok.", en: "Not connected to TV.") }
         static func appNotLaunchable(_ name: String) -> String {
-            "\(name) için açılış bağlantısı tanımlı değil."
+            text("\(name) için açılış bağlantısı tanımlı değil.", en: "No launch link is configured for \(name).")
         }
         static func volumeOutOfRange(_ value: Int) -> String {
-            "Ses seviyesi \(AppConstants.minVolume)-\(AppConstants.maxVolume) aralığında olmalı (\(value) verildi)."
+            text(
+                "Ses seviyesi \(AppConstants.minVolume)-\(AppConstants.maxVolume) aralığında olmalı (\(value) verildi).",
+                en: "Volume must be between \(AppConstants.minVolume) and \(AppConstants.maxVolume) (got \(value))."
+            )
         }
     }
 }

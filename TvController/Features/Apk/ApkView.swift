@@ -1,3 +1,4 @@
+#if !APP_STORE_BUILD
 import SwiftUI
 
 /// Pick an APK on the phone and install it on the TV, or remove one that is already there.
@@ -241,3 +242,4 @@ private extension View {
 #Preview("Kurulum hatası") {
     ApkView(viewModel: ApkViewModel(apk: MockApkManager(failInstallWith: "INSTALL_FAILED_INSUFFICIENT_STORAGE")))
 }
+#endif

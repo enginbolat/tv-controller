@@ -1,3 +1,4 @@
+#if !APP_STORE_BUILD
 import Foundation
 import Network
 import OSLog
@@ -134,3 +135,4 @@ final class AdbApkManager: ApkManaging {
         return connection
     }
 }
+#endif

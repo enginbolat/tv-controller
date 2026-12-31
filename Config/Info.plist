@@ -4,13 +4,14 @@
 <dict>
 	<!-- NWBrowser refuses to see a service that is not declared here. Array-valued keys
 	     cannot be expressed as an INFOPLIST_KEY_* build setting, which is why this file
-	     exists; Xcode still generates every other key on top of it.
-	     Must stay in sync with AppConstants.bonjourServiceType. -->
+	     exists; Xcode still generates every other key on top of it. -->
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_androidtvremote2._tcp</string>
 		<string>_adb-tls-pairing._tcp</string>
 		<string>_adb-tls-connect._tcp</string>
 	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>

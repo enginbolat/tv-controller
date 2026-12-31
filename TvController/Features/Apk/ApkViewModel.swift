@@ -1,3 +1,4 @@
+#if !APP_STORE_BUILD
 import Foundation
 import UniformTypeIdentifiers
 
@@ -146,3 +147,4 @@ final class ApkViewModel {
     func dismissError() { errorMessage = nil }
     func dismissSuccess() { successMessage = nil }
 }
+#endif

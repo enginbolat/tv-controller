@@ -10,6 +10,8 @@ struct RootView: View {
     @State private var grace = BackgroundGrace()
     /// The user asked for the TV list while already paired with one.
     @State private var isChoosingTV = false
+    /// Interactive offline demo mode (useful for testing or App Review without a TV nearby).
+    @State private var isDemoMode = false
 
     var body: some View {
         content
@@ -38,12 +40,19 @@ struct RootView: View {
 
     @ViewBuilder
     private var content: some View {
-        if pairedTVName.isEmpty || isChoosingTV {
+        if isDemoMode {
+            RemoteView(
+                dependencies: .preview,
+                tvName: L10n.Remote.tvName,
+                onChangeTV: { isDemoMode = false }
+            )
+        } else if pairedTVName.isEmpty || isChoosingTV {
             PairingView(
                 viewModel: PairingViewModel(onPaired: select),
                 current: currentTV,
                 onClose: closeAction,
-                onForget: forgetAction
+                onForget: forgetAction,
+                onDemo: { isDemoMode = true }
             )
         } else {
             RemoteView(

@@ -11,12 +11,6 @@ struct ClientIdentity {
     let identity: SecIdentity
     let certificate: SecCertificate
 
-    private static let resourceName = "client"
-    private static let resourceExtension = "p12"
-    /// The PKCS#12 is shipped in the app bundle, so this passphrase only unwraps a file the
-    /// device already has. It is not a secret; see the note in STEP2 follow-ups.
-    private static let passphrase = "tvcontroller"
-
     /// Loads the device's per-install client identity from the Keychain, generating a fresh
     /// 2048-bit RSA keypair and self-signed certificate on first launch.
     static func loadOrCreate() throws -> ClientIdentity {
@@ -99,14 +93,7 @@ struct ClientIdentity {
         return created
     }
 
-    static func loadFromBundle(_ bundle: Bundle = .main) throws -> ClientIdentity {
-        guard let url = bundle.url(forResource: resourceName, withExtension: resourceExtension) else {
-            throw IdentityError.missingBundleResource
-        }
-        return try load(pkcs12: try Data(contentsOf: url))
-    }
-
-    static func load(pkcs12 data: Data, passphrase: String = ClientIdentity.passphrase) throws -> ClientIdentity {
+    static func load(pkcs12 data: Data, passphrase: String) throws -> ClientIdentity {
         var items: CFArray?
         let status = SecPKCS12Import(
             data as CFData,

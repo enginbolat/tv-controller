@@ -88,13 +88,14 @@ final class MockTVController: TVControlling {
         return MockTVController.sampleApps
     }
 
-    static let sampleApps: [TVApp] = {
-        let names = ["YouTube", "Netflix", "Spotify", "Prime Video", "TRT İzle", "Disney+",
-                     "Jellyfin", "Tarayıcı", "Dosyalar", "Galeri", "Ayarlar", "Play Store"]
+    static var sampleApps: [TVApp] {
+        let names = ["YouTube", "Netflix", "Spotify", "Prime Video", "Apple TV", "Disney+",
+                     "Jellyfin", L10n.Apps.browser, L10n.Apps.files, L10n.Apps.gallery,
+                     L10n.Apps.settings, "Play Store"]
         let tints = ["3A2A22", "22303F", "2B3A2C", "382640", "3A3324", "24353A",
                      "2A3D41", "2E3A18", "243337", "2B2E21", "3F2D24", "282F39"]
         return names.enumerated().map { index, name in
             TVApp(name: name, tint: Color(hex: tints[index % tints.count]))
         }
-    }()
+    }
 }

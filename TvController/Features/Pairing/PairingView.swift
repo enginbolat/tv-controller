@@ -14,17 +14,21 @@ struct PairingView: View {
     private let onClose: (() -> Void)?
     /// Drops the paired TV. The way out when a session will not come up.
     private let onForget: (() -> Void)?
+    /// Opens an offline interactive demo remote for users/reviewers without a TV nearby.
+    private let onDemo: (() -> Void)?
 
     init(
         viewModel: PairingViewModel,
         current: Current? = nil,
         onClose: (() -> Void)? = nil,
-        onForget: (() -> Void)? = nil
+        onForget: (() -> Void)? = nil,
+        onDemo: (() -> Void)? = nil
     ) {
         _viewModel = State(wrappedValue: viewModel)
         self.current = current
         self.onClose = onClose
         self.onForget = onForget
+        self.onDemo = onDemo
     }
 
     var body: some View {
@@ -103,6 +107,14 @@ struct PairingView: View {
                         .buttonStyle(.plain)
                     }
                 }
+                .padding(.top, Theme.Spacing.smallSpacing)
+            }
+
+            if let onDemo {
+                Button(action: onDemo) {
+                    secondaryLabel(L10n.Pairing.tryDemo, tint: Theme.Colors.textSecondary)
+                }
+                .buttonStyle(.plain)
                 .padding(.top, Theme.Spacing.smallSpacing)
             }
         }

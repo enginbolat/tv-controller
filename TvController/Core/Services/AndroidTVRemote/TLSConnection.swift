@@ -180,8 +180,10 @@ final class TLSConnection {
     }
 
     private func log(direction: String, type: String, payload: Data) {
+        #if DEBUG
         let head = payload.prefix(AppConstants.logHexPrefixLength).hexString
-        logger.debug("\(direction, privacy: .public) \(type, privacy: .public) \(payload.count) bytes: \(head, privacy: .public)")
+        logger.debug("\(direction, privacy: .public) \(type, privacy: .public) \(payload.count) bytes: \(head, privacy: .private)")
+        #endif
     }
 
     enum ConnectionError: LocalizedError {

@@ -1,3 +1,4 @@
+#if !APP_STORE_BUILD
 import CryptoKit
 import Foundation
 
@@ -143,3 +144,4 @@ nonisolated final class AdbPairingAuth {
         return nonce
     }
 }
+#endif

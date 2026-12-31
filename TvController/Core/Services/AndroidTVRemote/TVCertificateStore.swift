@@ -23,7 +23,7 @@ nonisolated struct TVCertificateStore {
 
         var attributes = query(for: tvName)
         attributes[kSecValueData as String] = fingerprint
-        attributes[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
+        attributes[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
 
         let status = SecItemAdd(attributes as CFDictionary, nil)
         guard status == errSecSuccess else { throw StoreError.keychain(status) }

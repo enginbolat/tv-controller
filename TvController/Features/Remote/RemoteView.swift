@@ -56,10 +56,16 @@ struct RemoteView: View {
         case .touchpad:
             touchpadMode
         case .apps:
+            #if APP_STORE_BUILD
+            AppsView(
+                viewModel: AppsViewModel(tv: dependencies.tv)
+            )
+            #else
             AppsView(
                 viewModel: AppsViewModel(tv: dependencies.tv),
                 apkManager: dependencies.apk(for: tvName)
             )
+            #endif
         }
     }
 

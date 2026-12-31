@@ -8,9 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		D2BC9424307BB30400542E38 /* SwiftProtobuf in Frameworks */ = {isa = PBXBuildFile; productRef = D2BC9423307BB30400542E38 /* SwiftProtobuf */; };
-		D2BC9426307BB30400542E38 /* SwiftProtobufPluginLibrary in Frameworks */ = {isa = PBXBuildFile; productRef = D2BC9425307BB30400542E38 /* SwiftProtobufPluginLibrary */; };
-		D2BC9428307BB30400542E38 /* protoc in Frameworks */ = {isa = PBXBuildFile; productRef = D2BC9427307BB30400542E38 /* protoc */; };
-		D2BC942A307BB30400542E38 /* protoc-gen-swift in Frameworks */ = {isa = PBXBuildFile; productRef = D2BC9429307BB30400542E38 /* protoc-gen-swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -29,10 +26,7 @@
 		000000000000000130000000 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				D2BC942A307BB30400542E38 /* protoc-gen-swift in Frameworks */,
-				D2BC9426307BB30400542E38 /* SwiftProtobufPluginLibrary in Frameworks */,
 				D2BC9424307BB30400542E38 /* SwiftProtobuf in Frameworks */,
-				D2BC9428307BB30400542E38 /* protoc in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -73,11 +67,8 @@
 			name = TvController;
 			packageProductDependencies = (
 				D2BC9423307BB30400542E38 /* SwiftProtobuf */,
-				D2BC9425307BB30400542E38 /* SwiftProtobufPluginLibrary */,
-				D2BC9427307BB30400542E38 /* protoc */,
-				D2BC9429307BB30400542E38 /* protoc-gen-swift */,
 			);
-			productName = MyApp;
+			productName = TvController;
 			productReference = 000000000000000000000120 /* TvController.app */;
 			productType = "com.apple.product-type.application";
 		};
@@ -101,6 +92,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				tr,
 				Base,
 			);
 			mainGroup = 000000000000000000000001;
@@ -189,7 +181,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -253,7 +245,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -273,16 +265,14 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/TvController/Core/Services/ADB/Spake2/include",
 				);
 				INFOPLIST_FILE = Config/Info.plist;
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Televizyonunuza Bağlanabilmek İçin Yerel Ağ İznine İhtiyacımız Var";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "TvController uses your local network to discover and control Android TV devices on the same Wi-Fi.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -298,17 +288,16 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.enginbolat.TvController;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "TvController/TvController-Bridging-Header.h";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -318,16 +307,19 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_APP_SANDBOX = YES;
+				DEAD_CODE_STRIPPING = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"APP_STORE_BUILD=1",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/TvController/Core/Services/ADB/Spake2/include",
 				);
-				INFOPLIST_FILE = Config/Info.plist;
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Televizyonunuza Bağlanabilmek İçin Yerel Ağ İznine İhtiyacımız Var";
+				INFOPLIST_FILE = Config/Info-AppStore.plist;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "TvController uses your local network to discover and control Android TV devices on the same Wi-Fi.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -343,17 +335,17 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.enginbolat.TvController;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = APP_STORE_BUILD;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "TvController/TvController-Bridging-Header.h";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -394,21 +386,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D2BC9422307BB30400542E38 /* XCRemoteSwiftPackageReference "swift-protobuf" */;
 			productName = SwiftProtobuf;
-		};
-		D2BC9425307BB30400542E38 /* SwiftProtobufPluginLibrary */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D2BC9422307BB30400542E38 /* XCRemoteSwiftPackageReference "swift-protobuf" */;
-			productName = SwiftProtobufPluginLibrary;
-		};
-		D2BC9427307BB30400542E38 /* protoc */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D2BC9422307BB30400542E38 /* XCRemoteSwiftPackageReference "swift-protobuf" */;
-			productName = protoc;
-		};
-		D2BC9429307BB30400542E38 /* protoc-gen-swift */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D2BC9422307BB30400542E38 /* XCRemoteSwiftPackageReference "swift-protobuf" */;
-			productName = "protoc-gen-swift";
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
