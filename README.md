@@ -8,7 +8,7 @@ A native iOS remote control, keyboard, and wireless APK manager for **Android TV
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 <p>
-  <a href="https://apps.apple.com/app/tvcontroller">
+  <a href="https://apps.apple.com/app/id6854810927">
     <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" height="44">
   </a>
 </p>
