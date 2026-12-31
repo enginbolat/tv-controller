@@ -1,0 +1,656 @@
+{
+  "TvController/App/AppDependencies.swift": {
+    "mtime": 1798742478.061482,
+    "seen": 1798755934.712648,
+    "ast_hash": "c98bc13b624c3a57dd621338e9d4bff0",
+    "semantic_hash": "c98bc13b624c3a57dd621338e9d4bff0"
+  },
+  "TvController/App/RootView.swift": {
+    "mtime": 1798742202.9747245,
+    "seen": 1798755934.712651,
+    "ast_hash": "a1400a3b1c5cf56554ac788150b46f17",
+    "semantic_hash": "a1400a3b1c5cf56554ac788150b46f17"
+  },
+  "TvController/App/TvControllerApp.swift": {
+    "mtime": 1798739369.9827707,
+    "seen": 1798755934.712652,
+    "ast_hash": "60c21c2ee219920f92229d1f6b78df23",
+    "semantic_hash": "60c21c2ee219920f92229d1f6b78df23"
+  },
+  "TvController/Assets.xcassets/AccentColor.colorset/Contents.json": {
+    "mtime": 1798738314.459244,
+    "seen": 1798755934.7126532,
+    "ast_hash": "55019f7265dde0a78318b0807f98e847",
+    "semantic_hash": "55019f7265dde0a78318b0807f98e847"
+  },
+  "TvController/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1798742440.7173917,
+    "seen": 1798755934.712654,
+    "ast_hash": "18674d014d0c7633f59367ee744e34de",
+    "semantic_hash": "18674d014d0c7633f59367ee744e34de"
+  },
+  "TvController/Assets.xcassets/Contents.json": {
+    "mtime": 1798738314.4608798,
+    "seen": 1798755934.712654,
+    "ast_hash": "9deb2ada1cc834bbebf8bbad9c8978a1",
+    "semantic_hash": "9deb2ada1cc834bbebf8bbad9c8978a1"
+  },
+  "TvController/Components/ConnectionPill.swift": {
+    "mtime": 1798738314.4611347,
+    "seen": 1798755934.712655,
+    "ast_hash": "5699a1c34dd965aeabf21fd348d42504",
+    "semantic_hash": "5699a1c34dd965aeabf21fd348d42504"
+  },
+  "TvController/Components/DPadView.swift": {
+    "mtime": 1798739230.1238344,
+    "seen": 1798755934.7126558,
+    "ast_hash": "33e1d61477917730f7aace5799435c7c",
+    "semantic_hash": "33e1d61477917730f7aace5799435c7c"
+  },
+  "TvController/Components/ModeSwitcherView.swift": {
+    "mtime": 1798738314.4614305,
+    "seen": 1798755934.7126558,
+    "ast_hash": "af00d363371f28b0b8818d9187552e0d",
+    "semantic_hash": "af00d363371f28b0b8818d9187552e0d"
+  },
+  "TvController/Components/RemoteButtonView.swift": {
+    "mtime": 1798739230.119547,
+    "seen": 1798755934.712657,
+    "ast_hash": "d07adc0aac6a9384462132985e58dc5f",
+    "semantic_hash": "d07adc0aac6a9384462132985e58dc5f"
+  },
+  "TvController/Components/SearchField.swift": {
+    "mtime": 1798738314.4616747,
+    "seen": 1798755934.712657,
+    "ast_hash": "569e1df6cdf6b99774a6b242df34c39a",
+    "semantic_hash": "569e1df6cdf6b99774a6b242df34c39a"
+  },
+  "TvController/Components/TVRow.swift": {
+    "mtime": 1798738314.4617813,
+    "seen": 1798755934.712658,
+    "ast_hash": "5f6b4aadf9414e115dc9eac557816bd0",
+    "semantic_hash": "5f6b4aadf9414e115dc9eac557816bd0"
+  },
+  "TvController/ContentView.swift": {
+    "mtime": 1798738314.4619002,
+    "seen": 1798755934.712658,
+    "ast_hash": "a73828770fe95386f6f692539dd17933",
+    "semantic_hash": "a73828770fe95386f6f692539dd17933"
+  },
+  "TvController/Core/Constants/AppConstants.swift": {
+    "mtime": 1798739356.4014661,
+    "seen": 1798755934.712659,
+    "ast_hash": "5b0c0ebbf367591e76a17e24294897a6",
+    "semantic_hash": "5b0c0ebbf367591e76a17e24294897a6"
+  },
+  "TvController/Core/Constants/Icons.swift": {
+    "mtime": 1798738314.4622965,
+    "seen": 1798755934.712659,
+    "ast_hash": "bd89866fa73ef5bd53e4a49db28a3dd3",
+    "semantic_hash": "bd89866fa73ef5bd53e4a49db28a3dd3"
+  },
+  "TvController/Core/Constants/L10n.swift": {
+    "mtime": 1798742504.632585,
+    "seen": 1798755934.71266,
+    "ast_hash": "6be4c76a0ad060ae9c6dc3151fe74b9c",
+    "semantic_hash": "6be4c76a0ad060ae9c6dc3151fe74b9c"
+  },
+  "TvController/Core/Services/ADB/AdbApkManager.swift": {
+    "mtime": 1798742504.5739527,
+    "seen": 1798755934.71266,
+    "ast_hash": "dd6d9ee7377d8fd62a38dbb1ec493c96",
+    "semantic_hash": "dd6d9ee7377d8fd62a38dbb1ec493c96"
+  },
+  "TvController/Core/Services/ADB/AdbConnection+Streams.swift": {
+    "mtime": 1798738314.4630125,
+    "seen": 1798755934.712661,
+    "ast_hash": "a5f5d1877ae8631c7cfe284fe0fbf425",
+    "semantic_hash": "a5f5d1877ae8631c7cfe284fe0fbf425"
+  },
+  "TvController/Core/Services/ADB/AdbConnection+Transport.swift": {
+    "mtime": 1798739936.2418997,
+    "seen": 1798755934.712661,
+    "ast_hash": "3c2a63fd98021bc888140ac3be9f2d8a",
+    "semantic_hash": "3c2a63fd98021bc888140ac3be9f2d8a"
+  },
+  "TvController/Core/Services/ADB/AdbConnection.swift": {
+    "mtime": 1798739936.2318,
+    "seen": 1798755934.712662,
+    "ast_hash": "73ce5566efc86041ed3b1b6224bdc80b",
+    "semantic_hash": "73ce5566efc86041ed3b1b6224bdc80b"
+  },
+  "TvController/Core/Services/ADB/AdbKey.swift": {
+    "mtime": 1798739913.6108394,
+    "seen": 1798755934.712662,
+    "ast_hash": "a8eb3d487e4ba4fb6cac1dccb3669846",
+    "semantic_hash": "a8eb3d487e4ba4fb6cac1dccb3669846"
+  },
+  "TvController/Core/Services/ADB/AdbMessage.swift": {
+    "mtime": 1798738314.4633665,
+    "seen": 1798755934.712663,
+    "ast_hash": "e03709fa6ab61e79a0f1bed859da5caa",
+    "semantic_hash": "e03709fa6ab61e79a0f1bed859da5caa"
+  },
+  "TvController/Core/Services/ADB/AdbMessageDecoder.swift": {
+    "mtime": 1798739913.6022608,
+    "seen": 1798755934.712663,
+    "ast_hash": "509fd6c275336245274e28a6eaad4fd2",
+    "semantic_hash": "509fd6c275336245274e28a6eaad4fd2"
+  },
+  "TvController/Core/Services/ADB/AdbPackageService.swift": {
+    "mtime": 1798738314.4636428,
+    "seen": 1798755934.7126641,
+    "ast_hash": "868f232ce97f72e94e20050b02fc7940",
+    "semantic_hash": "868f232ce97f72e94e20050b02fc7940"
+  },
+  "TvController/Core/Services/ADB/AdbPairingAuth.swift": {
+    "mtime": 1798742504.548522,
+    "seen": 1798755934.7126641,
+    "ast_hash": "4b830e9c01f86b30a180b583e81db615",
+    "semantic_hash": "4b830e9c01f86b30a180b583e81db615"
+  },
+  "TvController/Core/Services/ADB/AdbPairingClient.swift": {
+    "mtime": 1798742504.560761,
+    "seen": 1798755934.712665,
+    "ast_hash": "f3941d34e939bc1a0f102163f9ed0b15",
+    "semantic_hash": "f3941d34e939bc1a0f102163f9ed0b15"
+  },
+  "TvController/Core/Services/ADB/AdbStream.swift": {
+    "mtime": 1798738314.4637325,
+    "seen": 1798755934.712665,
+    "ast_hash": "05f421f52ce459278fa919894dea3cad",
+    "semantic_hash": "05f421f52ce459278fa919894dea3cad"
+  },
+  "TvController/Core/Services/ADB/AdbSync.swift": {
+    "mtime": 1798738314.4638102,
+    "seen": 1798755934.712666,
+    "ast_hash": "c9b0c92ae64a8987dac5a340f12274ac",
+    "semantic_hash": "c9b0c92ae64a8987dac5a340f12274ac"
+  },
+  "TvController/Core/Services/ADB/AdbWirelessDiscovery.swift": {
+    "mtime": 1798739913.625041,
+    "seen": 1798755934.712666,
+    "ast_hash": "91b99796dc791a5ab604bebc7e255726",
+    "semantic_hash": "91b99796dc791a5ab604bebc7e255726"
+  },
+  "TvController/Core/Services/ADB/AndroidPublicKey.swift": {
+    "mtime": 1798738314.4638917,
+    "seen": 1798755934.712667,
+    "ast_hash": "13c54070895c41e014055be2eabc1c57",
+    "semantic_hash": "13c54070895c41e014055be2eabc1c57"
+  },
+  "TvController/Core/Services/ADB/ApkManaging.swift": {
+    "mtime": 1798739936.2495344,
+    "seen": 1798755934.712667,
+    "ast_hash": "5ac8ce3e56d23deee144dd7d1356f6b7",
+    "semantic_hash": "5ac8ce3e56d23deee144dd7d1356f6b7"
+  },
+  "TvController/Core/Services/ADB/MockApkManager.swift": {
+    "mtime": 1798738314.4641502,
+    "seen": 1798755934.712668,
+    "ast_hash": "db67ba1da56840c7eebac38110dfee52",
+    "semantic_hash": "db67ba1da56840c7eebac38110dfee52"
+  },
+  "TvController/Core/Services/ADB/Spake2/crypto/curve25519/curve25519.c": {
+    "mtime": 1798739768.6297038,
+    "seen": 1798755934.712668,
+    "ast_hash": "9ef69bc079d3d5f24caf5706deda8a49",
+    "semantic_hash": "9ef69bc079d3d5f24caf5706deda8a49"
+  },
+  "TvController/Core/Services/ADB/Spake2/crypto/curve25519/curve25519_tables.h": {
+    "mtime": 1798739769.2003477,
+    "seen": 1798755934.712669,
+    "ast_hash": "26b6fe71ec679fd9390ef6d6f6b3c555",
+    "semantic_hash": "26b6fe71ec679fd9390ef6d6f6b3c555"
+  },
+  "TvController/Core/Services/ADB/Spake2/crypto/curve25519/internal.h": {
+    "mtime": 1798739769.5692723,
+    "seen": 1798755934.712669,
+    "ast_hash": "4559c74f2c86d296aa1d8cb0c395f7ae",
+    "semantic_hash": "4559c74f2c86d296aa1d8cb0c395f7ae"
+  },
+  "TvController/Core/Services/ADB/Spake2/crypto/curve25519/spake25519.c": {
+    "mtime": 1798739768.2415326,
+    "seen": 1798755934.7126698,
+    "ast_hash": "7e581ec63c0a0ba3ad0af20366797204",
+    "semantic_hash": "7e581ec63c0a0ba3ad0af20366797204"
+  },
+  "TvController/Core/Services/ADB/Spake2/crypto/fipsmodule/bn/internal.h": {
+    "mtime": 1798739826.8124168,
+    "seen": 1798755934.7126698,
+    "ast_hash": "586501270ff2bac6666b83173c4bb760",
+    "semantic_hash": "586501270ff2bac6666b83173c4bb760"
+  },
+  "TvController/Core/Services/ADB/Spake2/crypto/internal.h": {
+    "mtime": 1798739839.8071446,
+    "seen": 1798755934.712671,
+    "ast_hash": "11fc8ca6f4d729b76dcc3a23b0e297b0",
+    "semantic_hash": "11fc8ca6f4d729b76dcc3a23b0e297b0"
+  },
+  "TvController/Core/Services/ADB/Spake2/include/openssl/base.h": {
+    "mtime": 1798739801.430689,
+    "seen": 1798755934.712671,
+    "ast_hash": "a82f1cb60012ae3eb1dd4c06fa67b945",
+    "semantic_hash": "a82f1cb60012ae3eb1dd4c06fa67b945"
+  },
+  "TvController/Core/Services/ADB/Spake2/include/openssl/bytestring.h": {
+    "mtime": 1798739826.8051665,
+    "seen": 1798755934.712672,
+    "ast_hash": "3816060dcfe588ce8cf8cb9f3f7c9d93",
+    "semantic_hash": "3816060dcfe588ce8cf8cb9f3f7c9d93"
+  },
+  "TvController/Core/Services/ADB/Spake2/include/openssl/curve25519.h": {
+    "mtime": 1798739769.9477046,
+    "seen": 1798755934.712672,
+    "ast_hash": "32c0857cd121415214851214194e28ea",
+    "semantic_hash": "32c0857cd121415214851214194e28ea"
+  },
+  "TvController/Core/Services/ADB/Spake2/include/openssl/mem.h": {
+    "mtime": 1798739801.4427142,
+    "seen": 1798755934.712673,
+    "ast_hash": "94f8de00536d7436329fc403c0aee77c",
+    "semantic_hash": "94f8de00536d7436329fc403c0aee77c"
+  },
+  "TvController/Core/Services/ADB/Spake2/include/openssl/rand.h": {
+    "mtime": 1798739801.4554782,
+    "seen": 1798755934.712673,
+    "ast_hash": "60d798c622751c952410813d4819a664",
+    "semantic_hash": "60d798c622751c952410813d4819a664"
+  },
+  "TvController/Core/Services/ADB/Spake2/include/openssl/sha.h": {
+    "mtime": 1798739801.4608974,
+    "seen": 1798755934.7126741,
+    "ast_hash": "bc8f14156e452682750de4737ec8dcba",
+    "semantic_hash": "bc8f14156e452682750de4737ec8dcba"
+  },
+  "TvController/Core/Services/ADB/Spake2/third_party/fiat/curve25519_32.h": {
+    "mtime": 1798739785.1997411,
+    "seen": 1798755934.712675,
+    "ast_hash": "2ca3fd5b8cdc7eaed1f27fd186e0d80c",
+    "semantic_hash": "2ca3fd5b8cdc7eaed1f27fd186e0d80c"
+  },
+  "TvController/Core/Services/ADB/Spake2/third_party/fiat/curve25519_64.h": {
+    "mtime": 1798739784.7554119,
+    "seen": 1798755934.712675,
+    "ast_hash": "852b4ea3ef0fdcc2eeeaaa400ba52447",
+    "semantic_hash": "852b4ea3ef0fdcc2eeeaaa400ba52447"
+  },
+  "TvController/Core/Services/AndroidTVRemote/AndroidTVController.swift": {
+    "mtime": 1798740995.8961706,
+    "seen": 1798755934.712676,
+    "ast_hash": "0297154b01333ea00f19d4de81857502",
+    "semantic_hash": "0297154b01333ea00f19d4de81857502"
+  },
+  "TvController/Core/Services/AndroidTVRemote/ClientIdentity.swift": {
+    "mtime": 1798742504.6099293,
+    "seen": 1798755934.712676,
+    "ast_hash": "cbf0e104b6fcfac81331a5911a479212",
+    "semantic_hash": "cbf0e104b6fcfac81331a5911a479212"
+  },
+  "TvController/Core/Services/AndroidTVRemote/Generated/polo.pb.swift": {
+    "mtime": 1798738314.4646864,
+    "seen": 1798755934.712676,
+    "ast_hash": "388d93fd10029b5f126d4492b7dcae7a",
+    "semantic_hash": "388d93fd10029b5f126d4492b7dcae7a"
+  },
+  "TvController/Core/Services/AndroidTVRemote/Generated/remotemessage.pb.swift": {
+    "mtime": 1798738314.464872,
+    "seen": 1798755934.712677,
+    "ast_hash": "e5b4df60c7123e524008eba33b3aabf1",
+    "semantic_hash": "e5b4df60c7123e524008eba33b3aabf1"
+  },
+  "TvController/Core/Services/AndroidTVRemote/KnownTVApps.swift": {
+    "mtime": 1798742504.625311,
+    "seen": 1798755934.712677,
+    "ast_hash": "2902941c0a044c06ae17ffc250cc664f",
+    "semantic_hash": "2902941c0a044c06ae17ffc250cc664f"
+  },
+  "TvController/Core/Services/AndroidTVRemote/MessageFraming.swift": {
+    "mtime": 1798738314.465051,
+    "seen": 1798755934.712678,
+    "ast_hash": "2ddc2da3e476164b34e07084fbdc5737",
+    "semantic_hash": "2ddc2da3e476164b34e07084fbdc5737"
+  },
+  "TvController/Core/Services/AndroidTVRemote/NWEndpointHost+Text.swift": {
+    "mtime": 1798738314.4651184,
+    "seen": 1798755934.712678,
+    "ast_hash": "9db97f5b8aee224193c9b148d3fe38f0",
+    "semantic_hash": "9db97f5b8aee224193c9b148d3fe38f0"
+  },
+  "TvController/Core/Services/AndroidTVRemote/PairingClient.swift": {
+    "mtime": 1798738314.46519,
+    "seen": 1798755934.712679,
+    "ast_hash": "9ee786e975898670379209cccb47b1b2",
+    "semantic_hash": "9ee786e975898670379209cccb47b1b2"
+  },
+  "TvController/Core/Services/AndroidTVRemote/PairingSecret.swift": {
+    "mtime": 1798738314.4652534,
+    "seen": 1798755934.712679,
+    "ast_hash": "66c6f60847b751fa594ed405475debf4",
+    "semantic_hash": "66c6f60847b751fa594ed405475debf4"
+  },
+  "TvController/Core/Services/AndroidTVRemote/RemoteClient.swift": {
+    "mtime": 1798739056.7006648,
+    "seen": 1798755934.7126799,
+    "ast_hash": "62a98da3c5e14e2bb08d063299381143",
+    "semantic_hash": "62a98da3c5e14e2bb08d063299381143"
+  },
+  "TvController/Core/Services/AndroidTVRemote/RemoteFeature.swift": {
+    "mtime": 1798739056.678191,
+    "seen": 1798755934.7126799,
+    "ast_hash": "636552040ef630fd7d2fb359f7f6cdc2",
+    "semantic_hash": "636552040ef630fd7d2fb359f7f6cdc2"
+  },
+  "TvController/Core/Services/AndroidTVRemote/RemoteKey+KeyCode.swift": {
+    "mtime": 1798738314.4654953,
+    "seen": 1798755934.712681,
+    "ast_hash": "7d209ec7c209a2945ed716da23fbb903",
+    "semantic_hash": "7d209ec7c209a2945ed716da23fbb903"
+  },
+  "TvController/Core/Services/AndroidTVRemote/SelfSignedCertificate.swift": {
+    "mtime": 1798739280.9242554,
+    "seen": 1798755934.712681,
+    "ast_hash": "c09bf2f0f88381bf496f44017c40fd93",
+    "semantic_hash": "c09bf2f0f88381bf496f44017c40fd93"
+  },
+  "TvController/Core/Services/AndroidTVRemote/TLSConnection+Security.swift": {
+    "mtime": 1798738314.4655676,
+    "seen": 1798755934.712682,
+    "ast_hash": "d03850f50c4085b97df9cedd1be8ccde",
+    "semantic_hash": "d03850f50c4085b97df9cedd1be8ccde"
+  },
+  "TvController/Core/Services/AndroidTVRemote/TLSConnection.swift": {
+    "mtime": 1798742504.6516032,
+    "seen": 1798755934.712682,
+    "ast_hash": "c79c2b18bf96dec00e0f6f0b9ff18646",
+    "semantic_hash": "c79c2b18bf96dec00e0f6f0b9ff18646"
+  },
+  "TvController/Core/Services/AndroidTVRemote/TVCertificateStore.swift": {
+    "mtime": 1798742504.6407986,
+    "seen": 1798755934.712683,
+    "ast_hash": "cb40d269025da566dcf714ca207ccea6",
+    "semantic_hash": "cb40d269025da566dcf714ca207ccea6"
+  },
+  "TvController/Core/Services/AndroidTVRemote/TVDiscovery.swift": {
+    "mtime": 1798738314.4658077,
+    "seen": 1798755934.712683,
+    "ast_hash": "1dc09ab7bd2b39c625295a6bcd4b9dcb",
+    "semantic_hash": "1dc09ab7bd2b39c625295a6bcd4b9dcb"
+  },
+  "TvController/Core/Services/AndroidTVRemote/TVEndpointResolver.swift": {
+    "mtime": 1798738314.4659736,
+    "seen": 1798755934.712684,
+    "ast_hash": "ee7179047209236b51b8f70c76378d27",
+    "semantic_hash": "ee7179047209236b51b8f70c76378d27"
+  },
+  "TvController/Core/Services/AndroidTVRemote/Timeout.swift": {
+    "mtime": 1798738314.4660833,
+    "seen": 1798755934.712684,
+    "ast_hash": "8b2b6f34c4f2003884a772f7136db9c6",
+    "semantic_hash": "8b2b6f34c4f2003884a772f7136db9c6"
+  },
+  "TvController/Core/Services/BackgroundGrace.swift": {
+    "mtime": 1798738314.4661512,
+    "seen": 1798755934.712685,
+    "ast_hash": "e8ac0eb7d9cb24b4d925102ef85a607e",
+    "semantic_hash": "e8ac0eb7d9cb24b4d925102ef85a607e"
+  },
+  "TvController/Core/Services/MockTVController.swift": {
+    "mtime": 1798742504.617593,
+    "seen": 1798755934.712685,
+    "ast_hash": "95ac68dd16f5109dfcb1a3401386ecdf",
+    "semantic_hash": "95ac68dd16f5109dfcb1a3401386ecdf"
+  },
+  "TvController/Core/Services/Siri/SiriTVExecutor.swift": {
+    "mtime": 1798739356.376582,
+    "seen": 1798755934.712686,
+    "ast_hash": "3d12ef8581efad41990ea7a7395046ca",
+    "semantic_hash": "3d12ef8581efad41990ea7a7395046ca"
+  },
+  "TvController/Core/Services/Siri/TVAppIntents.swift": {
+    "mtime": 1798741213.5280652,
+    "seen": 1798755934.712686,
+    "ast_hash": "2d5724dece010d13b883fa80899a5c6f",
+    "semantic_hash": "2d5724dece010d13b883fa80899a5c6f"
+  },
+  "TvController/Core/Services/Siri/TvControllerShortcuts.swift": {
+    "mtime": 1798741213.5435681,
+    "seen": 1798755934.712687,
+    "ast_hash": "939b96c74cf4b1ce127c563b915437eb",
+    "semantic_hash": "939b96c74cf4b1ce127c563b915437eb"
+  },
+  "TvController/Core/Services/TVControlling.swift": {
+    "mtime": 1798739230.0994956,
+    "seen": 1798755934.712687,
+    "ast_hash": "cb04ae71ab5631ca626b2b1a449e7f7b",
+    "semantic_hash": "cb04ae71ab5631ca626b2b1a449e7f7b"
+  },
+  "TvController/Core/Theme/Theme.swift": {
+    "mtime": 1798738314.4663792,
+    "seen": 1798755934.7126882,
+    "ast_hash": "d82c58a58975ce3aa1d1a1f889a6c072",
+    "semantic_hash": "d82c58a58975ce3aa1d1a1f889a6c072"
+  },
+  "TvController/Features/Apk/ApkView.swift": {
+    "mtime": 1798742504.584905,
+    "seen": 1798755934.7126882,
+    "ast_hash": "f947bbbc8e3d0a96480b4dbc484fa856",
+    "semantic_hash": "f947bbbc8e3d0a96480b4dbc484fa856"
+  },
+  "TvController/Features/Apk/ApkViewModel.swift": {
+    "mtime": 1798742504.5931675,
+    "seen": 1798755934.712689,
+    "ast_hash": "c5abee1ab0de7277bbfa4fbe66daed43",
+    "semantic_hash": "c5abee1ab0de7277bbfa4fbe66daed43"
+  },
+  "TvController/Features/Apps/AppsView.swift": {
+    "mtime": 1798742478.0719144,
+    "seen": 1798755934.712689,
+    "ast_hash": "01e2c1c4bdddebc78bcaebf4fe5191b6",
+    "semantic_hash": "01e2c1c4bdddebc78bcaebf4fe5191b6"
+  },
+  "TvController/Features/Apps/AppsViewModel.swift": {
+    "mtime": 1798738314.4671133,
+    "seen": 1798755934.7126899,
+    "ast_hash": "e5f9b77923d0ebd3101efda2147eadf7",
+    "semantic_hash": "e5f9b77923d0ebd3101efda2147eadf7"
+  },
+  "TvController/Features/Pairing/PairingView.swift": {
+    "mtime": 1798742221.024218,
+    "seen": 1798755934.7126899,
+    "ast_hash": "072c36595608b17796bb6d5391c056e4",
+    "semantic_hash": "072c36595608b17796bb6d5391c056e4"
+  },
+  "TvController/Features/Pairing/PairingViewModel.swift": {
+    "mtime": 1798739280.9488628,
+    "seen": 1798755934.7126908,
+    "ast_hash": "88835544c28a5a1827b19d4d0f4b7b1d",
+    "semantic_hash": "88835544c28a5a1827b19d4d0f4b7b1d"
+  },
+  "TvController/Features/Remote/RemoteView.swift": {
+    "mtime": 1798742478.0797074,
+    "seen": 1798755934.7126908,
+    "ast_hash": "23d4e6438719e9a2dcde32156d6b9df2",
+    "semantic_hash": "23d4e6438719e9a2dcde32156d6b9df2"
+  },
+  "TvController/Features/Remote/RemoteViewModel.swift": {
+    "mtime": 1798739230.128865,
+    "seen": 1798755934.712692,
+    "ast_hash": "ea7a28c75c6a611059fdc3f07dd0ed4a",
+    "semantic_hash": "ea7a28c75c6a611059fdc3f07dd0ed4a"
+  },
+  "TvController/Features/Touchpad/TouchpadView.swift": {
+    "mtime": 1798738314.4679372,
+    "seen": 1798755934.712692,
+    "ast_hash": "8933daf6550eda92e18a4258e770ad02",
+    "semantic_hash": "8933daf6550eda92e18a4258e770ad02"
+  },
+  "TvController/Features/Touchpad/TouchpadViewModel.swift": {
+    "mtime": 1798738314.468009,
+    "seen": 1798755934.712693,
+    "ast_hash": "57310d3217f27d0bc4ef2d4b18c06c06",
+    "semantic_hash": "57310d3217f27d0bc4ef2d4b18c06c06"
+  },
+  "TvController/Models/ConnectionState.swift": {
+    "mtime": 1798738314.4681456,
+    "seen": 1798755934.712694,
+    "ast_hash": "4d7b811862d0e080ad69f90fbfe15b89",
+    "semantic_hash": "4d7b811862d0e080ad69f90fbfe15b89"
+  },
+  "TvController/Models/InstalledPackage.swift": {
+    "mtime": 1798738314.4682324,
+    "seen": 1798755934.712694,
+    "ast_hash": "7ac1bba1acbb398d3c2ba4c3777ed2b2",
+    "semantic_hash": "7ac1bba1acbb398d3c2ba4c3777ed2b2"
+  },
+  "TvController/Models/RemoteCommand.swift": {
+    "mtime": 1798738314.468306,
+    "seen": 1798755934.7126951,
+    "ast_hash": "b6235e5fcaf6073ed6b1f145c900d290",
+    "semantic_hash": "b6235e5fcaf6073ed6b1f145c900d290"
+  },
+  "TvController/Models/RemoteKey.swift": {
+    "mtime": 1798738314.4683902,
+    "seen": 1798755934.7126951,
+    "ast_hash": "f3c60ca92bbd5a611f9f1211d0cc0ba2",
+    "semantic_hash": "f3c60ca92bbd5a611f9f1211d0cc0ba2"
+  },
+  "TvController/Models/TVApp.swift": {
+    "mtime": 1798738314.4685113,
+    "seen": 1798755934.7126982,
+    "ast_hash": "0b5a1fbefdd4a5a37230ec06c31e1417",
+    "semantic_hash": "0b5a1fbefdd4a5a37230ec06c31e1417"
+  },
+  "TvController/Models/TVEvent.swift": {
+    "mtime": 1798739230.1042361,
+    "seen": 1798755934.7126982,
+    "ast_hash": "b42b657236739bd2a023b7b7dff42560",
+    "semantic_hash": "b42b657236739bd2a023b7b7dff42560"
+  },
+  "TvController/Models/TextFieldContext.swift": {
+    "mtime": 1798738314.4686716,
+    "seen": 1798755934.712699,
+    "ast_hash": "17d8e1d35fa84b6e5ba30218d6522b75",
+    "semantic_hash": "17d8e1d35fa84b6e5ba30218d6522b75"
+  },
+  "TvController/TvController-Bridging-Header.h": {
+    "mtime": 1798742440.788563,
+    "seen": 1798755934.712699,
+    "ast_hash": "f9cc6d3591841c0da9396832b5417a92",
+    "semantic_hash": "f9cc6d3591841c0da9396832b5417a92"
+  },
+  "TvControllerTests/AdbMessageTests.swift": {
+    "mtime": 1798738314.4688728,
+    "seen": 1798755934.7127,
+    "ast_hash": "35252b8ff12d9a77b3e464285118a02e",
+    "semantic_hash": "35252b8ff12d9a77b3e464285118a02e"
+  },
+  "TvControllerTests/AdbPackageServiceTests.swift": {
+    "mtime": 1798738314.4689522,
+    "seen": 1798755934.7127,
+    "ast_hash": "f761508bfe5289d1aa9cd06daef18383",
+    "semantic_hash": "f761508bfe5289d1aa9cd06daef18383"
+  },
+  "TvControllerTests/AdbPairingAuthTests.swift": {
+    "mtime": 1798739943.5692291,
+    "seen": 1798755934.7127008,
+    "ast_hash": "d6ec38c456524e4d82c6d4a9eb53cb39",
+    "semantic_hash": "d6ec38c456524e4d82c6d4a9eb53cb39"
+  },
+  "TvControllerTests/AndroidPublicKeyTests.swift": {
+    "mtime": 1798738314.4690413,
+    "seen": 1798755934.7127008,
+    "ast_hash": "acc1fcce01cdb1d7cbd61cd8d799d6f7",
+    "semantic_hash": "acc1fcce01cdb1d7cbd61cd8d799d6f7"
+  },
+  "TvControllerTests/ClientIdentityTests.swift": {
+    "mtime": 1798738314.4691837,
+    "seen": 1798755934.712702,
+    "ast_hash": "11e610d80d2b745708fbfe97c865b988",
+    "semantic_hash": "11e610d80d2b745708fbfe97c865b988"
+  },
+  "TvControllerTests/MessageFramingTests.swift": {
+    "mtime": 1798738314.4693267,
+    "seen": 1798755934.712702,
+    "ast_hash": "dcfe1f9d9c1b15ee1df407dde59a1cf9",
+    "semantic_hash": "dcfe1f9d9c1b15ee1df407dde59a1cf9"
+  },
+  "TvControllerTests/PairingSecretTests.swift": {
+    "mtime": 1798738314.4694626,
+    "seen": 1798755934.712703,
+    "ast_hash": "dda43f945a6c708e9b7ad0c2907ec70b",
+    "semantic_hash": "dda43f945a6c708e9b7ad0c2907ec70b"
+  },
+  "TvControllerTests/RemoteClientImeTests.swift": {
+    "mtime": 1798739068.4783068,
+    "seen": 1798755934.712703,
+    "ast_hash": "3828e154925072bb28b7f9fed9f140b6",
+    "semantic_hash": "3828e154925072bb28b7f9fed9f140b6"
+  },
+  "TvControllerTests/SelfSignedCertificateTests.swift": {
+    "mtime": 1798739280.9609208,
+    "seen": 1798755934.712704,
+    "ast_hash": "d32ddb47e91ab5c3b52094ef1aedf177",
+    "semantic_hash": "d32ddb47e91ab5c3b52094ef1aedf177"
+  },
+  "scripts/generate-cert.sh": {
+    "mtime": 1798742504.662385,
+    "seen": 1798755934.712704,
+    "ast_hash": "660e61b9d44248f09e16bf1a7c2bd174",
+    "semantic_hash": "660e61b9d44248f09e16bf1a7c2bd174"
+  },
+  "PRIVACY.md": {
+    "mtime": 1798742172.5734353,
+    "seen": 1798755934.7127051,
+    "ast_hash": "534e1e4cf1b5807125df99fef41d43eb",
+    "semantic_hash": "534e1e4cf1b5807125df99fef41d43eb"
+  },
+  "README.md": {
+    "mtime": 1798745259.7151945,
+    "seen": 1798755934.7127051,
+    "ast_hash": "fd3f11e6f92c38528f087ca2d913c569",
+    "semantic_hash": "fd3f11e6f92c38528f087ca2d913c569"
+  },
+  "THIRD_PARTY_NOTICES.md": {
+    "mtime": 1798741510.0514476,
+    "seen": 1798755934.712706,
+    "ast_hash": "c5a867643bcd7e65f671fd1b1b46af1d",
+    "semantic_hash": "c5a867643bcd7e65f671fd1b1b46af1d"
+  },
+  "docs/AGENTS.md": {
+    "mtime": 1798738314.458886,
+    "seen": 1798755934.712706,
+    "ast_hash": "09ffbe1fabf712b08eadc4ee622717b7",
+    "semantic_hash": "09ffbe1fabf712b08eadc4ee622717b7"
+  },
+  "docs/CERTIFICATE.md": {
+    "mtime": 1798738314.4696734,
+    "seen": 1798755934.712707,
+    "ast_hash": "006bfafcb0419f69769d399210d24886",
+    "semantic_hash": "006bfafcb0419f69769d399210d24886"
+  },
+  "docs/STEP2-ANDROID-TV-REMOTE.md": {
+    "mtime": 1798738314.4687436,
+    "seen": 1798755934.712707,
+    "ast_hash": "9c177a455e8ef71589630b8f773b4996",
+    "semantic_hash": "9c177a455e8ef71589630b8f773b4996"
+  },
+  "docs/STEP3-ADB-APK.md": {
+    "mtime": 1798743762.5542552,
+    "seen": 1798755934.712708,
+    "ast_hash": "0a2cbb7e27299b078a2883f1aeca5b0e",
+    "semantic_hash": "0a2cbb7e27299b078a2883f1aeca5b0e"
+  },
+  "docs/STEP4-WIRELESS-DEBUGGING.md": {
+    "mtime": 1798743762.5687504,
+    "seen": 1798755934.712708,
+    "ast_hash": "f6f7139e7bbf931543ef4a13f8bc91ce",
+    "semantic_hash": "f6f7139e7bbf931543ef4a13f8bc91ce"
+  },
+  "TvController/Assets.xcassets/AppIcon.appiconset/1024.png": {
+    "mtime": 1798742440.6609392,
+    "seen": 1798755934.7127092,
+    "ast_hash": "784b65084ed7f1ee4d74e3019ce2bbce",
+    "semantic_hash": "784b65084ed7f1ee4d74e3019ce2bbce"
+  }
+}
