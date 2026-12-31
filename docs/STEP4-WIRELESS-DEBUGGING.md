@@ -1,5 +1,8 @@
 # Step 4 — Pair over wireless debugging, without a computer
 
+> [!NOTE]
+> **Open-Source (`Debug`) build only.** Wireless ADB pairing and vendored BoringSSL SPAKE25519 are compiled out of App Store `Release` builds (`APP_STORE_BUILD`) so the App Store binary ships with zero custom cryptography and only standard Apple OS TLS. See [`README.md`](../README.md#app-store-vs-open-source-build) for details.
+
 Goal: the phone pairs with the TV by itself. Today a Mac has to run `adb pair`
 once and `adb tcpip 5555` after every TV restart, which makes the APK feature
 useless to anyone who does not own the development machine.

@@ -7,6 +7,14 @@ A native iOS remote control, keyboard, and wireless APK manager for **Android TV
 ![Protocol](https://img.shields.io/badge/Android%20TV-Remote%20v2%20%2B%20ADB%20TLS-3DDC84?logo=android)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
+<p>
+  <a href="https://apps.apple.com/app/tvcontroller">
+    <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" height="44">
+  </a>
+</p>
+
+> **App Store vs. Open-Source Build:** The App Store edition includes the full Remote, Touchpad, TV Keyboard, App Launcher, Demo Mode, and Siri Shortcuts. The **Wireless ADB / APK Manager** is excluded from App Store releases (`APP_STORE_BUILD`) and is available only when building from source — [see why below](#app-store-vs-open-source-build).
+
 ---
 
 ## Features
@@ -26,12 +34,32 @@ A native iOS remote control, keyboard, and wireless APK manager for **Android TV
   - Tracks TV text-field focus state (`remote_ime_show_request`) and highlights when an input field is active on the TV.
 - **App Launcher**
   - Quick launch for YouTube, Netflix, Prime Video, Disney+, Spotify, YouTube Music, and Play Store via Android TV deep links, with search and recents.
-- **Computer-Free Wireless APK Manager (ADB over TLS)**
+- **Computer-Free Wireless APK Manager (ADB over TLS — Open-Source Build Only)**
   - Native Android 11+ Wireless Debugging pairing (`_adb-tls-pairing._tcp`) directly from iPhone using TLS 1.3, RFC 5705 exported keying material, vendored BoringSSL **SPAKE25519**, and AES-128-GCM.
   - Automatic TLS connection (`_adb-tls-connect._tcp`) with plain-TCP port `5555` fallback.
   - List user-installed packages, push & install `.apk` files directly from iOS Files with progress tracking, and uninstall apps.
 - **Siri & Shortcuts (`AppIntents`)**
   - Control your TV hands-free even when the app is closed: turn TV on/off, adjust volume, mute, open TV apps, send remote keys, or type text on the TV.
+
+---
+
+## App Store vs. Open-Source Build
+
+| Feature | App Store (`Release`) | Build from Source (`Debug`) |
+| --- | :---: | :---: |
+| Android TV Remote v2 (Discovery, Pairing, Keychain Pinning) | ✅ | ✅ |
+| Remote Controls, Long-Press, Foreground App, Touchpad | ✅ | ✅ |
+| TV Keyboard (IME) & Focus Detection | ✅ | ✅ |
+| Quick App Launcher & Search | ✅ | ✅ |
+| Siri & Apple Shortcuts (`AppIntents`) | ✅ | ✅ |
+| Offline Demo Mode | ✅ | ✅ |
+| Wireless ADB Pairing & APK Install / Uninstall | ❌ | ✅ |
+
+### Why APK installation is not included in the App Store version
+
+1. **App Store Review Guidelines (Developer Protocols & Sideloading):** Apple's App Store Review process restricts apps that expose third-party app sideloading (`.apk` installation) or private developer debugging protocols (ADB) to end users.
+2. **Export Compliance (Custom Cryptography):** Android 11+ Wireless Debugging pairing requires BoringSSL's SPAKE25519 / Curve25519 implementation (`spake25519.c`, `curve25519.c`). Compiling the App Store `Release` configuration with `APP_STORE_BUILD` strips the entire ADB + BoringSSL stack at compile/link time (`DEAD_CODE_STRIPPING = YES`) and uses [`Config/Info-AppStore.plist`](Config/Info-AppStore.plist) so the App Store binary uses **only standard Apple OS TLS** (`ITSAppUsesNonExemptEncryption = false`).
+3. **Want the full Wireless APK Manager?** Clone this repo and run the **Debug** configuration from Xcode on your iPhone — the full ADB over TLS stack and APK Manager are enabled automatically.
 
 ---
 

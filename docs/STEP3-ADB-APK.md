@@ -1,5 +1,8 @@
 # Step 3 — Install and uninstall APKs over ADB
 
+> [!NOTE]
+> **Open-Source (`Debug`) build only.** This feature is excluded from App Store `Release` builds (`APP_STORE_BUILD`) to comply with App Store Review Guidelines and Export Compliance. See [`README.md`](../README.md#app-store-vs-open-source-build) for details.
+
 Goal: pick an `.apk` on the phone and install it on the TV, and uninstall an
 app that is already there. The remote, touchpad, apps and keyboard screens are
 untouched by this work.
